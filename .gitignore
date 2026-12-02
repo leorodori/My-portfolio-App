@@ -1,0 +1,34 @@
+# Ignore bundler config.
+/.bundle
+
+# Ignore all logfiles and tempfiles.
+/log/*
+!/log/.keep
+
+/tmp/*
+!/tmp/.keep
+
+# Ignore pidfiles, but keep the directory.
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+# Ignore storage
+/storage/*
+!/storage/.keep
+
+# Ignore master key for decrypting credentials and more.
+/config/master.key
+
+# Ignore environment variables
+.env
+
+# Ignore database files
+db/*.sqlite3
+db/*.sqlite3-journal
+
+# Ignore node modules
+node_modules
+
+# Ignore coverage reports
+coverage
