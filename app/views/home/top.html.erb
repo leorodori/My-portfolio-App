@@ -1,4 +1,21 @@
-<div>
-  <h1 class="font-bold text-4xl">Home#top</h1>
-  <p>Find me in app/views/home/top.html.erb</p>
+<div class="max-w-3xl mx-auto px-4 py-16 text-center">
+  <h1 class="text-4xl font-bold mb-6">
+    Totalog
+  </h1>
+
+  <p class="text-lg mb-8 leading-relaxed">
+    勉強・運動・自己研鑽など、複数の活動を一元管理し、目標達成までの進捗を可視化するサービスです。
+  </p>
+
+  <p class="text-gray-600 mb-10 leading-relaxed">
+    活動ごとの累計値や達成率を確認しながら、日々の努力を記録・振り返ることができます。
+  </p>
+
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+    <%= link_to "ログイン", "#",
+        class: "w-full sm:w-auto rounded bg-blue-500 hover:bg-blue-600 px-5 py-2 text-white transition" %>
+
+    <%= link_to "新規登録", "#",
+        class: "w-full sm:w-auto rounded bg-green-500 hover:bg-green-600 px-5 py-2 text-white transition" %>
+  </div>
 </div>
