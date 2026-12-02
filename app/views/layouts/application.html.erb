@@ -1,15 +1,29 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>App</title>
+    <title>Totalog</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
 
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="min-h-screen flex flex-col bg-white text-gray-900">
+    <main class="flex-1">
+      <%= yield %>
+    </main>
+
+    <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-600">
+      <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <%= link_to "プライバシーポリシー", "#",
+            class: "hover:text-gray-900 underline underline-offset-4 transition" %>
+
+        <%= link_to "利用規約", "#",
+            class: "hover:text-gray-900 underline underline-offset-4 transition" %>
+      </div>
+    </footer>
   </body>
 </html>
