@@ -12,6 +12,22 @@
   </head>
 
   <body class="min-h-screen flex flex-col bg-white text-gray-900">
+    <header class="border-b border-gray-200 bg-white">
+      <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+        <%= link_to "Totalog", root_path, class: "text-lg font-bold text-gray-900 hover:opacity-80 transition" %>
+
+        <nav class="flex items-center gap-4 text-sm">
+          <% if user_signed_in? %>
+            <%= link_to "ダッシュボード", dashboard_path, class: "text-gray-700 hover:text-gray-900 transition" %>
+            <%= button_to "ログアウト",
+                  destroy_user_session_path,
+                  method: :delete,
+                  class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 font-medium text-gray-700 hover:bg-gray-50 transition cursor-pointer" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
     <main class="flex-1">
       <% if notice.present? %>
         <div class="max-w-3xl mx-auto px-4 mt-4">
