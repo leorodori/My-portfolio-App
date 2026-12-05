@@ -4,4 +4,5 @@ Rails.application.routes.draw do
 
   root "home#top"
   get "dashboard", to: "dashboards#show", as: :dashboard
+  resource :account, only: :show, controller: "accounts"
 end
