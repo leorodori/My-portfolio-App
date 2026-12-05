@@ -14,16 +14,16 @@
             class: "shrink-0 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700 transition" %>
     </div>
 
-    <div class="flex items-center justify-between gap-4 p-4 opacity-60">
+    <div class="flex items-center justify-between gap-4 p-4">
       <div>
         <h2 class="text-sm font-semibold text-gray-900">パスワード変更</h2>
         <p class="mt-0.5 text-xs text-gray-500">
-          次回以降のアップデートで対応予定です。
+          ログインに使用するパスワードを変更します。
         </p>
       </div>
-      <span class="shrink-0 rounded-md border border-gray-300 bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-500">
-        準備中
-      </span>
+      <%= link_to "パスワード変更",
+            edit_account_password_path,
+            class: "shrink-0 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700 transition" %>
     </div>
   </div>
 </div>
