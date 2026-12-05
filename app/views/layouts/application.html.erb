@@ -19,6 +19,7 @@
         <nav class="flex items-center gap-4 text-sm">
           <% if user_signed_in? %>
             <%= link_to "ダッシュボード", dashboard_path, class: "text-gray-700 hover:text-gray-900 transition" %>
+            <%= link_to "アカウント設定", account_path, class: "text-gray-700 hover:text-gray-900 transition" %>
             <%= button_to "ログアウト",
                   destroy_user_session_path,
                   method: :delete,
