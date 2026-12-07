@@ -7,7 +7,7 @@
   <% if @categories.any? %>
     <ul class="space-y-3">
       <% @categories.each do |category| %>
-        <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm flex flex-wrap items-center justify-between gap-2">
+        <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm flex flex-wrap items-center justify-between gap-4">
           <div>
             <p class="font-semibold text-gray-900"><%= category.name %></p>
             <% if category.units.any? %>
@@ -19,6 +19,19 @@
                 <% end %>
               </div>
             <% end %>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" disabled
+                    title="編集機能は準備中です"
+                    class="rounded-md border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-400 cursor-not-allowed">
+              編集
+            </button>
+            <button type="button" disabled
+                    title="削除機能は準備中です"
+                    class="rounded-md border border-red-100 bg-red-50/50 px-3 py-1.5 text-xs font-medium text-red-300 cursor-not-allowed">
+              削除
+            </button>
           </div>
         </li>
       <% end %>
