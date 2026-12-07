@@ -1,0 +1,18 @@
+<h1>カテゴリ管理</h1>
+
+<% if notice.present? %>
+  <p><%= notice %></p>
+<% end %>
+
+<%= link_to "カテゴリ作成", new_category_path %>
+
+<ul>
+  <% @categories.each do |category| %>
+    <li>
+      <strong><%= category.name %></strong>
+      <% if category.units.any? %>
+        <span>（単位：<%= category.units.map(&:name).join("、") %>）</span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

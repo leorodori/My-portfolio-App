@@ -1,0 +1,61 @@
+<h1>カテゴリ作成</h1>
+
+<%= form_with model: @category do |f| %>
+  <% if @category.errors.any? %>
+    <div>
+      <ul>
+        <% @category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, "カテゴリ名" %>
+    <%= f.text_field :name, required: true %>
+  </div>
+
+  <div>
+    <h2>利用可能単位</h2>
+    <div id="units-container">
+      <%= f.fields_for :units do |unit_fields| %>
+        <div class="unit-field">
+          <%= unit_fields.label :name, "単位名" %>
+          <%= unit_fields.text_field :name, placeholder: "例：時間、kg、回" %>
+        </div>
+      <% end %>
+    </div>
+
+    <button type="button" id="add-unit-btn">単位を追加</button>
+  </div>
+
+  <template id="unit-template">
+    <div class="unit-field">
+      <label for="category_units_attributes_NEW_RECORD_name">単位名</label>
+      <input type="text" name="category[units_attributes][NEW_RECORD][name]" id="category_units_attributes_NEW_RECORD_name" placeholder="例：時間、kg、回">
+    </div>
+  </template>
+
+  <div>
+    <%= f.submit "作成" %>
+  </div>
+<% end %>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const addButton = document.getElementById("add-unit-btn");
+    const container = document.getElementById("units-container");
+    const template = document.getElementById("unit-template");
+
+    if (!addButton || !container || !template) return;
+    if (addButton.dataset.initialized === "true") return;
+    addButton.dataset.initialized = "true";
+
+    addButton.addEventListener("click", () => {
+      const index = Date.now();
+      const html = template.innerHTML.replaceAll("NEW_RECORD", index);
+      container.insertAdjacentHTML("beforeend", html);
+    });
+  });
+</script>
