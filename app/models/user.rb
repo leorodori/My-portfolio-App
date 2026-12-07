@@ -18,6 +18,6 @@ class User < ApplicationRecord
   private
 
   def email_confirmation_required?
-    will_save_change_to_email? || email_confirmation.present?
+    (persisted? && will_save_change_to_email?) || email_confirmation.present?
   end
 end
