@@ -8,4 +8,6 @@ Rails.application.routes.draw do
   resource :account, only: :show, controller: "accounts" do
     resource :password, only: %i[edit update], module: :account
   end
+
+  resources :categories, only: %i[index new create]
 end

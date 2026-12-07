@@ -4,6 +4,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  has_many :categories, dependent: :destroy
+
   attr_accessor :email_confirmation
 
   validates :email_confirmation,
