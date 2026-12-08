@@ -23,13 +23,13 @@
 
           <div class="flex items-center gap-2 shrink-0">
             <%= link_to "編集",
-                    edit_category_path(category),
-                    class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50" %>
-            </button>
-            <button type="button" disabled
-                    title="削除機能は準備中です"
-                    class="rounded-md border border-red-100 bg-red-50/50 px-3 py-1.5 text-xs font-medium text-red-300 cursor-not-allowed">
-              削除
+                        edit_category_path(category),
+                        class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50" %>
+            <%= button_to "削除",
+                          category_path(category),
+                          method: :delete,
+                          data: { turbo_confirm: "「#{category.name}」を削除しますか？" },
+                          class: "rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer" %>
           </div>
         </li>
       <% end %>
