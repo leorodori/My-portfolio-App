@@ -1,0 +1,92 @@
+<div class="max-w-md mx-auto px-4 py-16">
+  <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-8">
+    <h2 class="text-2xl font-bold text-center text-gray-800 mb-8">
+      カテゴリ編集
+    </h2>
+
+    <%= form_with model: @category do |f| %>
+      <% if @category.errors.any? %>
+        <div class="mb-6 rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-700">
+          <p class="font-medium mb-1">入力内容を確認してください</p>
+          <ul class="list-disc list-inside space-y-1">
+            <% @category.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-8">
+        <%= f.label :name, "カテゴリ名", class: "block text-sm font-medium text-gray-700 mb-2" %>
+        <%= f.text_field :name, required: true, autofocus: true,
+            placeholder: "例：学習、筋トレ",
+            class: "w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" %>
+      </div>
+
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="block text-sm font-medium text-gray-700">利用可能単位</span>
+          <span class="text-xs text-gray-500">複数登録できます</span>
+        </div>
+
+        <div id="units-container" class="space-y-3">
+          <%= f.fields_for :units do |unit_fields| %>
+            <div class="unit-field">
+              <%= unit_fields.label :name, "単位名", class: "block text-xs text-gray-500 mt-2 mb-1.5" %>
+              <%= unit_fields.text_field :name,
+                  placeholder: "例：時間、kg、回",
+                  class: "w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" %>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="mt-6">
+          <button type="button" id="add-unit-btn"
+                  class="rounded-md border border-gray-300 bg-white hover:bg-gray-50 px-3.5 py-2 text-sm font-medium text-gray-700 transition cursor-pointer">
+            + 単位を追加
+          </button>
+        </div>
+      </div>
+
+      <template id="unit-template">
+        <div class="unit-field">
+          <label for="category_units_attributes_NEW_RECORD_name" class="block text-xs text-gray-500 mt-2 mb-1.5">単位名</label>
+          <input type="text"
+                 name="category[units_attributes][NEW_RECORD][name]"
+                 id="category_units_attributes_NEW_RECORD_name"
+                 placeholder="例：時間、kg、回"
+                 class="w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+        </div>
+      </template>
+
+      <div class="pt-4 flex items-center justify-end gap-3">
+        <%= link_to "キャンセル", categories_path,
+            class: "rounded-md border border-gray-300 bg-white hover:bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition" %>
+        <%= f.submit "更新",
+            class: "rounded-md bg-blue-500 hover:bg-blue-600 px-5 py-2.5 text-white font-medium transition cursor-pointer" %>
+      </div>
+    <% end %>
+
+    <div class="mt-6 pt-6 border-t border-gray-100 text-center text-sm text-gray-600">
+      <%= link_to "カテゴリ一覧へ戻る", categories_path, class: "text-gray-500 hover:underline" %>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("turbo:load", () => {
+    const addButton = document.getElementById("add-unit-btn");
+    const container = document.getElementById("units-container");
+    const template = document.getElementById("unit-template");
+
+    if (!addButton || !container || !template) return;
+    if (addButton.dataset.initialized === "true") return;
+    addButton.dataset.initialized = "true";
+
+    addButton.addEventListener("click", () => {
+      const index = Date.now();
+      const html = template.innerHTML.replaceAll("NEW_RECORD", index);
+      container.insertAdjacentHTML("beforeend", html);
+    });
+  });
+</script>
