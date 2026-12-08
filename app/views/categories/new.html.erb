@@ -16,7 +16,6 @@
         </div>
       <% end %>
 
-      <!-- カテゴリ名ブロック -->
       <div class="mb-8">
         <%= f.label :name, "カテゴリ名", class: "block text-sm font-medium text-gray-700 mb-2" %>
         <%= f.text_field :name, required: true, autofocus: true,
@@ -24,7 +23,6 @@
             class: "w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" %>
       </div>
 
-      <!-- 利用可能単位ブロック -->
       <div class="mb-4">
         <div class="flex items-center justify-between mb-3">
           <span class="block text-sm font-medium text-gray-700">利用可能単位</span>
@@ -42,7 +40,6 @@
           <% end %>
         </div>
 
-        <!-- 単位入力欄と「+ 単位を追加」ボタンの間 -->
         <div class="mt-6">
           <button type="button" id="add-unit-btn"
                   class="rounded-md border border-gray-300 bg-white hover:bg-gray-50 px-3.5 py-2 text-sm font-medium text-gray-700 transition cursor-pointer">

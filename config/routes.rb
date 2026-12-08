@@ -9,5 +9,5 @@ Rails.application.routes.draw do
     resource :password, only: %i[edit update], module: :account
   end
 
-  resources :categories, only: %i[index new create]
+  resources :categories, only: %i[index new create edit update]
 end
