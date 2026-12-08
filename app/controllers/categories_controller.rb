@@ -1,6 +1,6 @@
 class CategoriesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_category, only: %i[edit update]
+  before_action :set_category, only: %i[edit update destroy]
 
   def index
     @categories = current_user.categories.includes(:units).order(created_at: :desc)
@@ -32,6 +32,14 @@ class CategoriesController < ApplicationController
     else
       @category.units.build if @category.units.empty?
       render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    if @category.destroy
+      redirect_to categories_path, notice: "カテゴリを削除しました。"
+    else
+      redirect_to categories_path, alert: @category.errors.full_messages.presence&.join("、") || "カテゴリを削除できませんでした。"
     end
   end
 
