@@ -14,7 +14,9 @@
   <body class="min-h-screen flex flex-col bg-white text-gray-900">
     <header class="border-b border-gray-200 bg-white">
       <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-        <%= link_to "Totalog", root_path, class: "text-lg font-bold text-gray-900 hover:opacity-80 transition" %>
+        <%= link_to "Totalog",
+              (user_signed_in? ? dashboard_path : root_path),
+              class: "text-lg font-bold text-gray-900 hover:opacity-80 transition" %>
 
         <nav class="flex items-center gap-4 text-sm">
           <% if user_signed_in? %>
