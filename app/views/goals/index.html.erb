@@ -1,0 +1,21 @@
+<div class="max-w-4xl mx-auto px-4 py-8">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">目標一覧</h1>
+    <%= link_to "新しい目標を作成", new_goal_path, class: "rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+  </div>
+
+  <% if @goals.present? %>
+    <div class="space-y-3">
+      <% @goals.each do |goal| %>
+        <div class="rounded-lg border border-gray-200 bg-white p-4">
+          <p class="font-semibold text-gray-900"><%= goal.name %></p>
+          <p class="mt-1 text-sm text-gray-600">
+            カテゴリ：<%= goal.category.name %> ／ 目標：<%= goal.target_value %><%= goal.unit.name %> ／ 期限：<%= goal.deadline %>
+          </p>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="text-sm text-gray-600">まだ目標が登録されていません。</p>
+  <% end %>
+</div>
