@@ -1,0 +1,21 @@
+<nav class="md:hidden border-t border-gray-200 bg-white" aria-label="ボトムナビゲーション">
+  <div class="grid grid-cols-4 text-center text-xs sm:text-sm divide-x divide-gray-200">
+    <%= link_to "ダッシュボード",
+          dashboard_path,
+          class: "py-3 px-1 truncate transition #{current_page?(dashboard_path) ? 'bg-gray-100 text-gray-900 font-semibold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" %>
+
+    <%# 実績記録のルート実装後に records_path へ変更 %>
+    <%= link_to "実績記録",
+          "#",
+          class: "py-3 px-1 truncate font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition" %>
+
+    <%# 目標一覧のルート実装後に goals_path へ変更 %>
+    <%= link_to "目標一覧",
+          "#",
+          class: "py-3 px-1 truncate font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition" %>
+
+    <%= link_to "カテゴリ管理",
+          categories_path,
+          class: "py-3 px-1 truncate transition #{current_page?(categories_path) ? 'bg-gray-100 text-gray-900 font-semibold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" %>
+  </div>
+</nav>

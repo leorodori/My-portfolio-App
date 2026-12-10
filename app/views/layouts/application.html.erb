@@ -57,6 +57,10 @@
       </main>
     </div>
 
+    <% if user_signed_in? %>
+      <%= render "shared/bottom_nav" %>
+    <% end %>
+
     <footer class="border-t border-gray-200 py-6 text-center text-sm text-gray-600">
       <div class="max-w-3xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
         <%= link_to "プライバシーポリシー", "#",
