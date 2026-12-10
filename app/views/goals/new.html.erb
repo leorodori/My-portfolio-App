@@ -1,0 +1,82 @@
+<% available_units = @categories.flat_map { |category| category.units.map { |unit| ["#{category.name}：#{unit.name}", unit.id] } } %>
+
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">目標作成</h1>
+    <p class="mt-1 text-sm text-gray-600">
+      カテゴリと単位を設定して、新しい目標を登録します。
+    </p>
+  </div>
+
+  <% if @goal.errors.any? %>
+    <div class="mb-6 rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+      <p class="font-semibold mb-1"><%= @goal.errors.count %>件の入力エラーがあります</p>
+      <ul class="list-disc list-inside space-y-1">
+        <% @goal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
+    <%= form_with model: @goal, class: "space-y-5" do |f| %>
+      <div>
+        <%= f.label :name, "目標名（タイトル）", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= f.text_field :name,
+              placeholder: "例：月間ランニング100km、英語学習50時間",
+              class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <%= f.label :category_id, "カテゴリ", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.collection_select :category_id,
+                @categories,
+                :id,
+                :name,
+                { prompt: "カテゴリを選択してください" },
+                { class: "w-full rounded-md border-gray-300 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" } %>
+        </div>
+
+        <div>
+          <%= f.label :unit_id, "単位", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.select :unit_id,
+                options_for_select(available_units, @goal.unit_id),
+                { prompt: "単位を選択してください" },
+                { class: "w-full rounded-md border-gray-300 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" } %>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <%= f.label :target_value, "目標値", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.number_field :target_value,
+                step: "any",
+                placeholder: "例：100",
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+          <p class="mt-1 text-xs text-gray-500">0より大きい数値を入力してください。</p>
+        </div>
+
+        <div>
+          <%= f.label :deadline, "期限日", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.date_field :deadline,
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= f.label :memo, "メモ（任意）", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= f.text_area :memo,
+              rows: 3,
+              placeholder: "目標の背景や進め方のメモを残せます",
+              class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <%= link_to "キャンセル", dashboard_path, class: "rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" %>
+        <%= f.submit "目標を作成する", class: "rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition cursor-pointer" %>
+      </div>
+    <% end %>
+  </div>
+</div>
