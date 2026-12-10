@@ -1,0 +1,21 @@
+<aside class="w-60 shrink-0 border-r border-gray-200 bg-gray-50">
+  <nav class="p-4 space-y-1 text-sm" aria-label="サイドナビゲーション">
+    <%= link_to "ダッシュボード",
+          dashboard_path,
+          class: "block rounded-md px-3 py-2 font-medium transition #{current_page?(dashboard_path) ? 'bg-gray-200 text-gray-900 font-semibold' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}" %>
+
+    <%# 実績記録のルート実装後に records_path へ変更 %>
+    <%= link_to "実績記録",
+          "#",
+          class: "block rounded-md px-3 py-2 font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition" %>
+
+    <%# 目標一覧のルート実装後に goals_path へ変更 %>
+    <%= link_to "目標一覧",
+          "#",
+          class: "block rounded-md px-3 py-2 font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition" %>
+
+    <%= link_to "カテゴリ管理",
+          categories_path,
+          class: "block rounded-md px-3 py-2 font-medium transition #{current_page?(categories_path) ? 'bg-gray-200 text-gray-900 font-semibold' : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'}" %>
+  </nav>
+</aside>
