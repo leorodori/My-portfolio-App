@@ -7,6 +7,12 @@ class Goal < ApplicationRecord
   validates :deadline, presence: true
   validate :unit_belongs_to_category
 
+  def achievement_rate(achieved_value = 0)
+    return 0 if target_value.blank? || target_value.to_d <= 0
+
+    ((achieved_value.to_d / target_value.to_d) * 100).round(1)
+  end
+
   private
 
   def unit_belongs_to_category
