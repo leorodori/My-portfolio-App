@@ -1,0 +1,83 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <%= link_to "目標一覧へ戻る",
+          goals_path,
+          class: "inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition" %>
+  </div>
+
+  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
+    <div class="space-y-3">
+      <div class="flex items-center flex-wrap gap-3">
+        <span class="inline-flex items-center rounded-md bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-700">
+          <%= @goal.category.name %>
+        </span>
+        <span class="text-xs text-gray-500">
+          期限日：<%= @goal.deadline.strftime("%Y年%m月%d日") %>
+          <% if @goal.remaining_days.present? %>
+            <% if @goal.remaining_days > 0 %>
+              （期限まであと<%= @goal.remaining_days %>日）
+            <% elsif @goal.remaining_days.zero? %>
+              （今日が期限）
+            <% else %>
+              （期限超過：<%= @goal.remaining_days.abs %>日経過）
+            <% end %>
+          <% end %>
+        </span>
+      </div>
+
+      <h1 class="text-2xl font-bold leading-snug text-gray-900 break-words">
+        <%= @goal.name %>
+      </h1>
+
+      <p class="text-sm text-gray-600">
+        目標値：
+        <span class="font-semibold text-gray-900">
+          <%= number_with_delimiter(@goal.target_value.to_s.sub(/\.0+\z/, "")) %>
+        </span>
+        <span class="ml-0.5"><%= @goal.unit.name %></span>
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
+        <p class="text-xs text-gray-500">達成率</p>
+        <p class="mt-1 text-xl font-bold text-gray-900">
+          <%= number_with_precision(@goal.achievement_rate, precision: 1, strip_insignificant_zeros: true) %>%
+        </p>
+      </div>
+
+      <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
+        <p class="text-xs text-gray-500">累積実績</p>
+        <p class="mt-1 text-xl font-bold text-gray-900">
+          0 <span class="text-sm font-normal text-gray-600"><%= @goal.unit.name %></span>
+        </p>
+      </div>
+
+      <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
+        <p class="text-xs text-gray-500">残り</p>
+        <p class="mt-1 text-xl font-bold text-gray-900">
+          <%= number_with_delimiter(@goal.remaining_value.to_s.sub(/\.0+\z/, "")) %>
+          <span class="text-sm font-normal text-gray-600"><%= @goal.unit.name %></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <h2 class="text-sm font-semibold text-gray-900">メモ</h2>
+      <% if @goal.memo.present? %>
+        <p class="text-sm leading-relaxed text-gray-700 whitespace-pre-line">
+          <%= @goal.memo %>
+        </p>
+      <% else %>
+        <p class="text-sm text-gray-400">メモは登録されていません。</p>
+      <% end %>
+    </div>
+
+    <div class="rounded-md border border-dashed border-gray-200 bg-gray-50/60 p-4">
+      <p class="text-xs font-medium text-gray-700">実績履歴・必要ペース（連携準備中）</p>
+      <p class="mt-1 text-xs text-gray-500">
+        実績記録機能の連携後に表示
+      </p>
+    </div>
+  </div>
+</div>

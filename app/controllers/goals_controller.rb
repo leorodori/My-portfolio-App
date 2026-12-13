@@ -1,12 +1,16 @@
 class GoalsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_categories, only: %i[new create]
+  before_action :set_goal, only: :show
 
   def index
     @goals = Goal.joins(:category)
                  .where(categories: { user_id: current_user.id })
                  .includes(:category, :unit)
                  .order(created_at: :desc)
+  end
+
+  def show
   end
 
   def new
@@ -25,6 +29,13 @@ class GoalsController < ApplicationController
   end
 
   private
+
+  def set_goal
+    @goal = Goal.joins(:category)
+                .where(categories: { user_id: current_user.id })
+                .includes(:category, :unit)
+                .find(params[:id])
+  end
 
   def set_categories
     @categories = current_user.categories.includes(:units).order(:name)
