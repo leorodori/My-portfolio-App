@@ -13,6 +13,19 @@ class Goal < ApplicationRecord
     ((achieved_value.to_d / target_value.to_d) * 100).round(1)
   end
 
+  def remaining_value(achieved_value = 0)
+    return 0 if target_value.blank?
+
+    remaining = target_value.to_d - achieved_value.to_d
+    remaining.positive? ? remaining : 0
+  end
+
+  def remaining_days(as_of: Date.current)
+    return nil if deadline.blank?
+
+    (deadline - as_of).to_i
+  end
+
   private
 
   def unit_belongs_to_category
