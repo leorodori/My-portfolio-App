@@ -1,6 +1,7 @@
 class Goal < ApplicationRecord
   belongs_to :category
   belongs_to :unit
+  has_many :records, dependent: :destroy
 
   validates :name, presence: true
   validates :target_value, presence: true, numericality: { greater_than: 0 }
