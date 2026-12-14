@@ -6,6 +6,7 @@ class Goal < ApplicationRecord
   validates :target_value, presence: true, numericality: { greater_than: 0 }
   validates :deadline, presence: true
   validate :unit_belongs_to_category
+  validate :unit_unchangeable_when_records_exist
 
   def achievement_rate(achieved_value = 0)
     return 0 if target_value.blank? || target_value.to_d <= 0
@@ -34,5 +35,12 @@ class Goal < ApplicationRecord
     unless unit.category_id == category_id
       errors.add(:unit_id, "は選択したカテゴリに紐づく単位を選択してください")
     end
+  end
+
+  def unit_unchangeable_when_records_exist
+    return if new_record? || !will_save_change_to_unit_id?
+    return unless self.class.reflect_on_association(:records) && records.exists?
+
+    errors.add(:unit_id, "は実績が登録されているため変更できません")
   end
 end

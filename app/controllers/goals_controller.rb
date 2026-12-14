@@ -1,7 +1,7 @@
 class GoalsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_categories, only: %i[new create]
-  before_action :set_goal, only: :show
+  before_action :set_categories, only: %i[new create edit update]
+  before_action :set_goal, only: %i[show edit update]
 
   def index
     @goals = Goal.joins(:category)
@@ -25,6 +25,19 @@ class GoalsController < ApplicationController
       redirect_to goals_path, notice: "目標を作成しました。"
     else
       render :new, status: :unprocessable_entity
+    end
+  end
+
+  def edit
+  end
+
+  def update
+    @goal.category = current_user.categories.find_by(id: goal_params[:category_id])
+
+    if @goal.update(goal_params)
+      redirect_to goal_path(@goal), notice: "目標を更新しました。"
+    else
+      render :edit, status: :unprocessable_entity
     end
   end
 
