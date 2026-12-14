@@ -1,7 +1,7 @@
 class GoalsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_categories, only: %i[new create edit update]
-  before_action :set_goal, only: %i[show edit update]
+  before_action :set_goal, only: %i[show edit update destroy]
 
   def index
     @goals = Goal.joins(:category)
@@ -39,6 +39,11 @@ class GoalsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @goal.destroy!
+    redirect_to goals_path, notice: "目標を削除しました。", status: :see_other
   end
 
   private
