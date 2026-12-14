@@ -1,0 +1,10 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">目標編集</h1>
+    <p class="mt-1 text-sm text-gray-600">
+      目標の内容や期限を更新します。
+    </p>
+  </div>
+
+  <%= render "form", cancel_path: goal_path(@goal), submit_label: "更新する" %>
+</div>
