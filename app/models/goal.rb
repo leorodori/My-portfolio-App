@@ -2,6 +2,10 @@ class Goal < ApplicationRecord
   belongs_to :category
   belongs_to :unit
 
+  if Object.const_defined?(:Record) || File.exist?(Rails.root.join("app/models/record.rb"))
+    has_many :records, dependent: :destroy
+  end
+
   validates :name, presence: true
   validates :target_value, presence: true, numericality: { greater_than: 0 }
   validates :deadline, presence: true
