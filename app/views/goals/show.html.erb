@@ -1,11 +1,20 @@
 <div class="max-w-2xl mx-auto px-4 py-8">
-  <div class="mb-6">
+  <div class="mb-6 flex items-center justify-between gap-4">
     <%= link_to "目標一覧へ戻る",
           goals_path,
           class: "inline-flex items-center text-sm font-medium text-gray-600 hover:text-gray-900 transition" %>
-    <%= link_to "編集する",
-          edit_goal_path(@goal),
-          class: "inline-flex items-center rounded-md border border-gray-300 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" %>
+
+    <div class="flex items-center gap-2">
+      <%= link_to "編集する",
+            edit_goal_path(@goal),
+            class: "inline-flex items-center rounded-md border border-gray-300 bg-white px-3.5 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" %>
+
+      <%= button_to "削除する",
+            goal_path(@goal),
+            method: :delete,
+            form: { data: { turbo_confirm: "「#{@goal.name}」を削除しますか？関連する実績も削除されます。" } },
+            class: "inline-flex items-center rounded-md border border-red-200 bg-red-50 px-3.5 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100 transition cursor-pointer" %>
+    </div>
   </div>
 
   <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
