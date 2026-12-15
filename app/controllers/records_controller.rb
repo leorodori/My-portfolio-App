@@ -1,0 +1,37 @@
+class RecordsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_goals, only: %i[new create]
+
+  def new
+    @record = Record.new(recorded_on: Date.current)
+
+    if params[:goal_id].present?
+      selected_goal = @goals.find_by(id: params[:goal_id])
+      @record.goal = selected_goal if selected_goal
+    end
+  end
+
+  def create
+    @record = Record.new(record_params)
+    @record.goal = @goals.find_by(id: record_params[:goal_id])
+
+    if @record.save
+      redirect_to goal_path(@record.goal), notice: "実績を記録しました。"
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def set_goals
+    @goals = Goal.joins(:category)
+                 .where(categories: { user_id: current_user.id })
+                 .includes(:category, :unit)
+                 .order(created_at: :desc)
+  end
+
+  def record_params
+    params.require(:record).permit(:goal_id, :recorded_on, :value, :memo)
+  end
+end
