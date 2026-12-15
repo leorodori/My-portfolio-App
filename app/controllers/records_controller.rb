@@ -1,7 +1,7 @@
 class RecordsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_goal, only: %i[index edit update]
-  before_action :set_record, only: %i[edit update]
+  before_action :set_goal, only: %i[index edit update destroy]
+  before_action :set_record, only: %i[edit update destroy]
   before_action :set_goals, only: %i[new create]
 
   def index
@@ -37,6 +37,11 @@ class RecordsController < ApplicationController
     else
       render :edit, status: :unprocessable_entity
     end
+  end
+
+  def destroy
+    @record.destroy!
+    redirect_to goal_records_path(@goal), notice: "実績を削除しました。", status: :see_other
   end
 
   private
