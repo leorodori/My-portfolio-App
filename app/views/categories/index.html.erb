@@ -28,9 +28,8 @@
             <%= button_to "削除",
                           category_path(category),
                           method: :delete,
-                          data: { turbo_confirm: "「#{category.name}」を削除しますか？" },
+                          form: { data: { turbo_confirm: "「#{category.name}」を削除しますか？" } },
                           class: "rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer" %>
-          </div>
         </li>
       <% end %>
     </ul>
