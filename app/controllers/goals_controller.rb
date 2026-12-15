@@ -11,6 +11,8 @@ class GoalsController < ApplicationController
   end
 
   def show
+    @total_value = @goal.records.sum(:value)
+    @recent_records = @goal.records.order(recorded_on: :desc, created_at: :desc).limit(5)
   end
 
   def new
