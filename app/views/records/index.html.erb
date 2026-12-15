@@ -33,10 +33,16 @@
               <% end %>
             </div>
 
-            <p class="font-semibold text-gray-900 whitespace-nowrap shrink-0">
-              <%= number_with_delimiter(record.value.to_s.sub(/\.0+\z/, "")) %>
-              <span class="text-xs font-normal text-gray-600"><%= @goal.unit.name %></span>
-            </p>
+            <div class="flex items-center gap-4 shrink-0">
+              <p class="font-semibold text-gray-900 whitespace-nowrap">
+                <%= number_with_delimiter(record.value.to_s.sub(/\.0+\z/, "")) %>
+                <span class="text-xs font-normal text-gray-600"><%= @goal.unit.name %></span>
+              </p>
+
+              <%= link_to "編集",
+                    edit_goal_record_path(@goal, record),
+                    class: "rounded-md border border-gray-300 bg-white px-2.5 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50 transition" %>
+            </div>
           </li>
         <% end %>
       </ul>
