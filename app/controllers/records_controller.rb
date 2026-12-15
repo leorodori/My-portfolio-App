@@ -1,6 +1,7 @@
 class RecordsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_goal, only: :index
+  before_action :set_goal, only: %i[index edit update]
+  before_action :set_record, only: %i[edit update]
   before_action :set_goals, only: %i[new create]
 
   def index
@@ -27,6 +28,17 @@ class RecordsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @record.update(record_update_params)
+      redirect_to goal_records_path(@goal), notice: "実績を更新しました。"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
   private
 
   def set_goal
@@ -34,6 +46,10 @@ class RecordsController < ApplicationController
                 .where(categories: { user_id: current_user.id })
                 .includes(:category, :unit)
                 .find(params[:goal_id])
+  end
+
+  def set_record
+    @record = @goal.records.find(params[:id])
   end
 
   def set_goals
@@ -45,5 +61,9 @@ class RecordsController < ApplicationController
 
   def record_params
     params.require(:record).permit(:goal_id, :recorded_on, :value, :memo)
+  end
+
+  def record_update_params
+    params.require(:record).permit(:recorded_on, :value, :memo)
   end
 end
