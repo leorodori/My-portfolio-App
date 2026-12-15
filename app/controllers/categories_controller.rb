@@ -37,9 +37,11 @@ class CategoriesController < ApplicationController
 
   def destroy
     if @category.destroy
-      redirect_to categories_path, notice: "カテゴリを削除しました。"
+      redirect_to categories_path, notice: "カテゴリを削除しました。", status: :see_other
     else
-      redirect_to categories_path, alert: @category.errors.full_messages.presence&.join("、") || "カテゴリを削除できませんでした。"
+      redirect_to categories_path,
+                  alert: @category.errors.full_messages.presence&.join("、") || "目標が存在するカテゴリは削除できません。",
+                  status: :see_other
     end
   end
 
