@@ -1,6 +1,11 @@
 class RecordsController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_goal, only: :index
   before_action :set_goals, only: %i[new create]
+
+  def index
+    @records = @goal.records.order(recorded_on: :desc, created_at: :desc)
+  end
 
   def new
     @record = Record.new(recorded_on: Date.current)
@@ -23,6 +28,13 @@ class RecordsController < ApplicationController
   end
 
   private
+
+  def set_goal
+    @goal = Goal.joins(:category)
+                .where(categories: { user_id: current_user.id })
+                .includes(:category, :unit)
+                .find(params[:goal_id])
+  end
 
   def set_goals
     @goals = Goal.joins(:category)
