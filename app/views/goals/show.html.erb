@@ -89,9 +89,14 @@
     <div class="space-y-3 border-t border-gray-100 pt-8">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-sm font-semibold text-gray-900">直近の実績（最新5件）</h2>
-        <%= link_to "実績を記録する",
-              new_record_path(goal_id: @goal.id),
-              class: "inline-flex items-center rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-800 transition" %>
+        <div class="flex items-center gap-3">
+          <%= link_to "実績履歴一覧",
+                goal_records_path(@goal),
+                class: "text-xs font-medium text-gray-600 hover:text-gray-900 underline transition" %>
+          <%= link_to "実績を記録する",
+                new_record_path(goal_id: @goal.id),
+                class: "inline-flex items-center rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-800 transition" %>
+        </div>
       </div>
 
       <% if @recent_records.any? %>
