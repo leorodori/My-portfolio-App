@@ -11,4 +11,5 @@ Rails.application.routes.draw do
 
   resources :categories, only: %i[index new create edit update destroy]
   resources :goals, only: %i[index new create show edit update destroy]
+  resources :records, only: %i[new create]
 end

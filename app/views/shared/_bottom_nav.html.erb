@@ -4,15 +4,13 @@
           dashboard_path,
           class: "py-3 px-1 truncate transition #{current_page?(dashboard_path) ? 'bg-gray-100 text-gray-900 font-semibold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" %>
 
-    <%# 実績記録のルート実装後に records_path へ変更 %>
     <%= link_to "実績記録",
-          "#",
-          class: "py-3 px-1 truncate font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition" %>
+          new_record_path,
+          class: "py-3 px-1 truncate transition #{current_page?(new_record_path) ? 'bg-gray-100 text-gray-900 font-semibold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" %>
 
-    <%# 目標一覧のルート実装後に goals_path へ変更 %>
     <%= link_to "目標一覧",
-          "#",
-          class: "py-3 px-1 truncate font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition" %>
+          goals_path,
+          class: "py-3 px-1 truncate transition #{current_page?(goals_path) ? 'bg-gray-100 text-gray-900 font-semibold' : 'font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900'}" %>
 
     <%= link_to "カテゴリ管理",
           categories_path,
