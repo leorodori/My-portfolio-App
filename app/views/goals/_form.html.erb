@@ -1,6 +1,7 @@
 <% units_by_category = @categories.each_with_object({}) do |category, hash|
      hash[category.id.to_s] = category.units.order(:name).map { |u| { id: u.id, name: u.name } }
    end %>
+<% unit_locked = @goal.persisted? && @goal.records.exists? %>
 
 <% if @goal.errors.any? %>
   <div class="mb-6 rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-800">
@@ -50,9 +51,15 @@
               :name,
               { prompt: "先にカテゴリを選択してください" },
               {
+                disabled: unit_locked,
                 class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm disabled:bg-gray-100 disabled:text-gray-400",
                 data: { goal_unit_select_target: "unitSelect" }
               } %>
+        <% if unit_locked %>
+          <p class="mt-1 text-xs text-amber-700">
+            実績が登録されているため単位は変更できません
+          </p>
+        <% end %>
       </div>
     </div>
 
