@@ -1,0 +1,75 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="mb-6 flex items-center justify-between gap-4">
+    <h1 class="text-2xl font-bold text-gray-900">実績を記録する</h1>
+    <%= link_to "目標一覧へ戻る",
+          goals_path,
+          class: "text-sm font-medium text-gray-600 hover:text-gray-900 transition" %>
+  </div>
+
+  <% if @goals.empty? %>
+    <div class="rounded-lg border border-amber-200 bg-amber-50 p-6 space-y-3">
+      <p class="text-sm font-medium text-amber-900">
+        実績を記録するには、まず目標を作成する必要があります。
+      </p>
+      <%= link_to "目標を作成する",
+            new_goal_path,
+            class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+    </div>
+  <% else %>
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
+      <%= form_with model: @record, class: "space-y-5" do |f| %>
+        <% if @record.errors.any? %>
+          <div class="rounded-md bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+            <p class="font-semibold mb-1"><%= @record.errors.count %>件の入力エラーがあります</p>
+            <ul class="list-disc list-inside space-y-1">
+              <% @record.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <div>
+          <%= f.label :goal_id, "対象目標", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.collection_select :goal_id,
+                @goals,
+                :id,
+                ->(goal) { "#{goal.name}（#{goal.category.name} / #{goal.unit.name}）" },
+                { prompt: "目標を選択してください" },
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+        </div>
+
+        <div>
+          <%= f.label :recorded_on, "実施日", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.date_field :recorded_on,
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+        </div>
+
+        <div>
+          <%= f.label :value, "実績値", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.number_field :value,
+                step: "any",
+                placeholder: "例：10 または 1.5",
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+          <p class="mt-1 text-xs text-gray-500">0より大きい数値を入力してください。</p>
+        </div>
+
+        <div>
+          <%= f.label :memo, "メモ（任意）", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= f.text_area :memo,
+                rows: 3,
+                placeholder: "振り返りや補足メモがあれば入力してください",
+                class: "w-full rounded-md border-gray-300 px-3 py-2.5 shadow-xs focus:border-gray-900 focus:ring-gray-900 text-sm" %>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <%= link_to "キャンセル",
+                goals_path,
+                class: "rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition" %>
+          <%= f.submit "記録する",
+                class: "rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

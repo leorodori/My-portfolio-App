@@ -54,21 +54,22 @@
       <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
         <p class="text-xs text-gray-500">達成率</p>
         <p class="mt-1 text-xl font-bold text-gray-900">
-          <%= number_with_precision(@goal.achievement_rate, precision: 1, strip_insignificant_zeros: true) %>%
+          <%= number_with_precision(@goal.achievement_rate(@total_value), precision: 1, strip_insignificant_zeros: true) %>%
         </p>
       </div>
 
       <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
         <p class="text-xs text-gray-500">累積実績</p>
         <p class="mt-1 text-xl font-bold text-gray-900">
-          0 <span class="text-sm font-normal text-gray-600"><%= @goal.unit.name %></span>
+          <%= number_with_delimiter(@total_value.to_s.sub(/\.0+\z/, "")) %>
+          <span class="text-sm font-normal text-gray-600"><%= @goal.unit.name %></span>
         </p>
       </div>
 
       <div class="rounded-md border border-gray-100 bg-gray-50 p-4">
         <p class="text-xs text-gray-500">残り</p>
         <p class="mt-1 text-xl font-bold text-gray-900">
-          <%= number_with_delimiter(@goal.remaining_value.to_s.sub(/\.0+\z/, "")) %>
+          <%= number_with_delimiter(@goal.remaining_value(@total_value).to_s.sub(/\.0+\z/, "")) %>
           <span class="text-sm font-normal text-gray-600"><%= @goal.unit.name %></span>
         </p>
       </div>
@@ -85,11 +86,38 @@
       <% end %>
     </div>
 
-    <div class="rounded-md border border-dashed border-gray-200 bg-gray-50/60 p-4">
-      <p class="text-xs font-medium text-gray-700">実績履歴・必要ペース（連携準備中）</p>
-      <p class="mt-1 text-xs text-gray-500">
-        実績記録機能の連携後に表示
-      </p>
+    <div class="space-y-3 border-t border-gray-100 pt-8">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-semibold text-gray-900">直近の実績（最新5件）</h2>
+        <%= link_to "実績を記録する",
+              new_record_path(goal_id: @goal.id),
+              class: "inline-flex items-center rounded-md bg-gray-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-gray-800 transition" %>
+      </div>
+
+      <% if @recent_records.any? %>
+        <ul class="divide-y divide-gray-100 border-t border-b border-gray-200 bg-white">
+          <% @recent_records.each do |record| %>
+            <li class="flex items-start justify-between gap-4 px-2 py-3 text-sm">
+              <div class="space-y-0.5">
+                <p class="font-medium text-gray-900">
+                  <%= record.recorded_on.strftime("%Y年%m月%d日") %>
+                </p>
+                <% if record.memo.present? %>
+                  <p class="text-xs text-gray-500 whitespace-pre-line"><%= record.memo %></p>
+                <% end %>
+              </div>
+              <p class="font-semibold text-gray-900 shrink-0">
+                <%= number_with_delimiter(record.value.to_s.sub(/\.0+\z/, "")) %>
+                <span class="text-xs font-normal text-gray-600"><%= @goal.unit.name %></span>
+              </p>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="border-t border-b border-dashed border-gray-200 bg-gray-50/60 px-2 py-4 text-xs text-gray-500">
+          まだ実績が登録されていません。「実績を記録する」から最初の実績を追加できます。
+        </p>
+      <% end %>
     </div>
   </div>
 </div>
