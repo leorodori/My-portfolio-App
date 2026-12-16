@@ -6,7 +6,7 @@ class GoalsController < ApplicationController
   def index
     @goals = Goal.joins(:category)
                  .where(categories: { user_id: current_user.id })
-                 .includes(:category, :unit)
+                 .includes(:category, :unit, :records)
                  .order(created_at: :desc)
   end
 
