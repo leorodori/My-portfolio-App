@@ -12,17 +12,27 @@ class Goal < ApplicationRecord
   validate :unit_belongs_to_category
   validate :unit_unchangeable_when_records_exist
 
-  def achievement_rate(achieved_value = 0)
-    return 0 if target_value.blank? || target_value.to_d <= 0
+  def total_value
+    return 0.to_d unless self.class.reflect_on_association(:records)
+
+    if records.loaded?
+      records.sum { |record| record.value.to_d }
+    else
+      records.sum(:value).to_d
+    end
+  end
+
+  def achievement_rate(achieved_value = total_value)
+    return 0.to_d if target_value.blank? || target_value.to_d <= 0
 
     ((achieved_value.to_d / target_value.to_d) * 100).round(1)
   end
 
-  def remaining_value(achieved_value = 0)
-    return 0 if target_value.blank?
+  def remaining_value(achieved_value = total_value)
+    return 0.to_d if target_value.blank?
 
     remaining = target_value.to_d - achieved_value.to_d
-    remaining.positive? ? remaining : 0
+    remaining.positive? ? remaining : 0.to_d
   end
 
   def remaining_days(as_of: Date.current)
