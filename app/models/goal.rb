@@ -22,10 +22,14 @@ class Goal < ApplicationRecord
     end
   end
 
-  def achievement_rate(achieved_value = total_value)
+  def raw_achievement_rate(achieved_value = total_value)
     return 0.to_d if target_value.blank? || target_value.to_d <= 0
 
-    ((achieved_value.to_d / target_value.to_d) * 100).round(1)
+    (achieved_value.to_d / target_value.to_d) * 100
+  end
+
+  def achievement_rate(achieved_value = total_value)
+    raw_achievement_rate(achieved_value).round(1)
   end
 
   def remaining_value(achieved_value = total_value)
