@@ -22,6 +22,13 @@ class User < ApplicationRecord
     (total_rate / user_goals.size.to_d).round(1)
   end
 
+  def total_achievement_rate
+    user_goals = goals.to_a
+    return nil if user_goals.empty?
+
+    user_goals.sum { |goal| goal.raw_achievement_rate.to_d }.round(1)
+  end
+
   private
 
   def email_confirmation_required?
