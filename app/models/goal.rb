@@ -38,7 +38,17 @@ class Goal < ApplicationRecord
   def remaining_days(as_of: Date.current)
     return nil if deadline.blank?
 
-    (deadline - as_of).to_i
+    (deadline - as_of).to_i + 1
+  end
+
+  def required_pace(achieved_value = total_value, as_of: Date.current)
+    remaining = remaining_value(achieved_value)
+    return nil if remaining <= 0
+
+    days = remaining_days(as_of: as_of)
+    return nil if days.nil? || days <= 0
+
+    (remaining.to_d / days.to_d).ceil(2)
   end
 
   private
