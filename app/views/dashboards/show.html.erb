@@ -1,4 +1,36 @@
-<div class="max-w-3xl mx-auto px-4 py-16 text-center">
-  <h1 class="text-3xl font-bold mb-4">ダッシュボード</h1>
-  <p class="text-gray-600 mb-6">ログインに成功しました（<%= current_user.email %>）</p>
+<div class="max-w-2xl mx-auto px-4 py-8 space-y-6">
+  <div class="text-center space-y-2">
+    <h1 class="text-2xl font-bold text-gray-900">ダッシュボード</h1>
+    <p class="text-sm text-gray-600">ログインに成功しました（<%= current_user.email %>）</p>
+  </div>
+
+  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
+    <h2 class="text-base font-semibold text-gray-900">カテゴリ別累計値</h2>
+
+    <% if @categories.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <% @categories.each do |category| %>
+          <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-2">
+            <h3 class="text-sm font-semibold text-gray-900"><%= category.name %></h3>
+
+            <% totals = category.unit_totals %>
+            <% if totals.any? %>
+              <ul class="space-y-1 text-sm text-gray-700">
+                <% totals.each do |entry| %>
+                  <% formatted_total = number_with_delimiter(number_with_precision(entry[:total], precision: 2, strip_insignificant_zeros: true)) %>
+                  <li>
+                    累計 <span class="font-semibold text-gray-900"><%= formatted_total %></span> <%= entry[:unit].name %>
+                  </li>
+                <% end %>
+              </ul>
+            <% else %>
+              <p class="text-xs text-gray-500">単位が登録されていません。</p>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-gray-500">まだカテゴリが登録されていません。</p>
+    <% end %>
+  </section>
 </div>
