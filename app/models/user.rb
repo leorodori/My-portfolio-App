@@ -1,10 +1,9 @@
 class User < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
   has_many :categories, dependent: :destroy
+  has_many :goals, through: :categories
 
   attr_accessor :email_confirmation
 
@@ -14,6 +13,14 @@ class User < ApplicationRecord
   validates :email,
             confirmation: { message: "と確認用メールアドレスが一致しません" },
             if: :email_confirmation_required?
+
+  def average_achievement_rate
+    user_goals = goals.to_a
+    return nil if user_goals.empty?
+
+    total_rate = user_goals.sum { |goal| goal.achievement_rate.to_d }
+    (total_rate / user_goals.size.to_d).round(1)
+  end
 
   private
 
