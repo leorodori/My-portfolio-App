@@ -24,4 +24,16 @@ class Category < ApplicationRecord
       }
     end
   end
+
+  def average_achievement_rate(goal_records = goals.includes(:records).to_a)
+    return nil if goal_records.empty?
+
+    capped_rates = goal_records.map do |goal|
+      achieved = goal.total_value
+      rate = goal.raw_achievement_rate(achieved)
+      [rate.to_d, 100.to_d].min
+    end
+
+    (capped_rates.sum / capped_rates.size.to_d).round(1)
+  end
 end
