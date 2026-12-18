@@ -1,12 +1,15 @@
+<% today = Date.current %>
+
 <div class="max-w-2xl mx-auto px-4 py-8 space-y-6">
   <div class="text-center space-y-2">
     <h1 class="text-2xl font-bold text-gray-900">ダッシュボード</h1>
     <p class="text-sm text-gray-600">ログインに成功しました（<%= current_user.email %>）</p>
   </div>
 
-  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
+  <%# 1. 平均達成率・総合達成率 %>
+  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-1">
+      <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-1 min-w-0">
         <h2 class="text-xs font-medium text-gray-500">平均達成率</h2>
         <p class="text-2xl font-bold text-gray-900">
           <% if @average_achievement_rate.present? %>
@@ -18,7 +21,7 @@
         </p>
       </div>
 
-      <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-1">
+      <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-1 min-w-0">
         <h2 class="text-xs font-medium text-gray-500">総合達成率</h2>
         <p class="text-2xl font-bold text-gray-900">
           <% if @total_achievement_rate.present? %>
@@ -32,13 +35,87 @@
     </div>
   </section>
 
-  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
+  <%# 2. 進行中目標一覧（最大5件） %>
+  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-4">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-base font-semibold text-gray-900">進行中目標（最大5件）</h2>
+      <%= link_to "すべての目標を見る →", goals_path, class: "text-xs font-medium text-blue-600 hover:underline shrink-0" %>
+    </div>
+
+    <% if @in_progress_goals.any? %>
+      <div class="space-y-3">
+        <% @in_progress_goals.each do |goal| %>
+          <% achieved = goal.total_value %>
+          <% raw_rate = goal.raw_achievement_rate(achieved) %>
+          <% display_rate = number_with_delimiter(number_with_precision(goal.achievement_rate(achieved), precision: 1, strip_insignificant_zeros: true)) %>
+          <% formatted_achieved = number_with_delimiter(number_with_precision(achieved, precision: 2, strip_insignificant_zeros: true)) %>
+          <% formatted_target = number_with_delimiter(number_with_precision(goal.target_value, precision: 2, strip_insignificant_zeros: true)) %>
+          <% remaining = goal.remaining_value(achieved) %>
+          <% formatted_remaining = number_with_delimiter(number_with_precision(remaining, precision: 2, strip_insignificant_zeros: true)) %>
+          <% pace = goal.required_pace(achieved, as_of: today) %>
+          <% formatted_pace = pace.present? ? number_with_delimiter(number_with_precision(pace, precision: 2, strip_insignificant_zeros: true)) : nil %>
+          <% progress_width = [[raw_rate.to_f, 0.0].max, 100.0].min %>
+
+          <% pace_text =
+            if goal.deadline.blank?
+              "－"
+            elsif raw_rate >= 100 || remaining <= 0
+              "達成済み"
+            elsif goal.deadline < today
+              "期限切れ"
+            elsif goal.deadline == today
+              "今日中に残り#{formatted_remaining}#{goal.unit.name}"
+            elsif formatted_pace.present?
+              "#{formatted_pace}#{goal.unit.name}/日"
+            else
+              "－"
+            end
+          %>
+
+          <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <%= link_to goal.name, goal_path(goal), class: "text-sm font-semibold text-gray-900 hover:text-blue-600 hover:underline break-words" %>
+              </div>
+              <span class="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-gray-600 border border-gray-200 shrink-0">
+                <%= goal.category.name %>
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p class="text-sm text-gray-700">
+                <span class="font-semibold text-gray-900"><%= formatted_achieved %></span>
+                / <%= formatted_target %> <%= goal.unit.name %>
+              </p>
+              <p class="text-sm font-bold text-gray-900 shrink-0">
+                <%= display_rate %><span class="ml-0.5 text-xs font-normal text-gray-600">%</span>
+              </p>
+            </div>
+
+            <div class="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+              <div class="h-full rounded-full bg-blue-600 transition-all" style="width: <%= progress_width %>%"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-gray-600">
+              <span>期限：<%= l(goal.deadline, format: :short) rescue goal.deadline.strftime("%Y/%m/%d") %></span>
+              <span class="font-medium text-gray-800"><%= pace_text %></span>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-sm text-gray-500">進行中の目標はありません。</p>
+    <% end %>
+  </section>
+
+  <%# 3. カテゴリ別累計値 %>
+  <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-4">
     <h2 class="text-base font-semibold text-gray-900">カテゴリ別累計値</h2>
 
     <% if @categories.any? %>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <% @categories.each do |category| %>
-          <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-2">
+          <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-2 min-w-0">
             <h3 class="text-sm font-semibold text-gray-900"><%= category.name %></h3>
 
             <% totals = category.unit_totals %>
