@@ -17,6 +17,10 @@ class GoalsController < ApplicationController
 
   def new
     @goal = Goal.new
+    if params[:category_id].present?
+      selected_category = current_user.categories.find_by(id: params[:category_id])
+      @goal.category = selected_category if selected_category
+    end
   end
 
   def create

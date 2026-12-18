@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     resource :password, only: %i[edit update], module: :account
   end
 
-  resources :categories, only: %i[index new create edit update destroy]
+  resources :categories, only: %i[index show new create edit update destroy]
   resources :units, only: %i[destroy]
   resources :goals, only: %i[index new create show edit update destroy] do
     resources :records, only: %i[index edit update destroy]

@@ -1,9 +1,15 @@
 class CategoriesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_category, only: %i[edit update destroy]
+  before_action :set_category, only: %i[show edit update destroy]
 
   def index
     @categories = current_user.categories.includes(:units).order(created_at: :desc)
+  end
+
+  def show
+    @units = @category.units.order(:id)
+    @goals = @category.goals.includes(:unit, :records).order(deadline: :asc, id: :asc)
+    @average_achievement_rate = @category.average_achievement_rate(@goals.to_a)
   end
 
   def new
