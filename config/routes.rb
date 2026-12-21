@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   root "home#top"
   get "dashboard", to: "dashboards#show", as: :dashboard
+  get "privacy", to: "pages#privacy", as: :privacy
 
   resource :account, only: :show, controller: "accounts" do
     resource :password, only: %i[edit update], module: :account

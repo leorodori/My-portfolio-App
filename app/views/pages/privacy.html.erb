@@ -1,0 +1,125 @@
+<div class="max-w-2xl mx-auto px-4 py-8">
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <%= link_to (user_signed_in? ? "ダッシュボードへ戻る" : "トップページへ戻る"),
+                (user_signed_in? ? dashboard_path : root_path),
+                class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
+  </div>
+
+  <article class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs space-y-6">
+    <header class="space-y-1 border-b border-gray-100 pb-4">
+      <h1 class="text-2xl font-bold text-gray-900">プライバシーポリシー</h1>
+      <p class="text-xs text-gray-500">制定日：【公開前に設定】</p>
+    </header>
+
+    <p class="text-sm leading-relaxed text-gray-700">
+      Totalog（以下「本サービス」といいます）は、利用者の個人情報を適切に取り扱い、保護するため、本プライバシーポリシーを定めます。
+    </p>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第1条（取得する情報）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、サービスの提供に必要な範囲で、以下の情報を取り扱います。
+      </p>
+      <div class="space-y-3 text-sm text-gray-700">
+        <div>
+          <p class="font-medium text-gray-900">1. アカウント情報</p>
+          <ul class="list-disc list-inside mt-1 space-y-1">
+            <li>メールアドレス</li>
+            <li>パスワードのハッシュ値</li>
+            <li>認証およびアカウント管理に必要な情報</li>
+            <li>ログイン状態の保持に関する情報</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-medium text-gray-900">2. 利用者が登録する情報</p>
+          <ul class="list-disc list-inside mt-1 space-y-1">
+            <li>カテゴリ名</li>
+            <li>利用可能単位の名称</li>
+            <li>目標名、目標値、期限、メモ</li>
+            <li>実績の記録日、実績値、メモ</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-medium text-gray-900">3. その他の情報</p>
+          <ul class="list-disc list-inside mt-1 space-y-1">
+            <li>登録データの作成日時および更新日時</li>
+            <li>セッション管理に使用するCookie情報</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第2条（利用目的）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、取得した情報を以下の目的で利用します。
+      </p>
+      <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
+        <li>ユーザー登録、ログイン認証およびアカウント管理</li>
+        <li>認証およびアカウント管理に伴うログイン状態の維持</li>
+        <li>カテゴリ、目標、実績の登録・表示・管理</li>
+        <li>目標達成率や実績の集計・表示</li>
+        <li>本サービスの正常な運用および不具合への対応</li>
+      </ol>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第3条（Cookieの利用）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、ログイン状態の管理など、サービスの基本機能を提供するためにCookieを使用します。
+        Cookieは、利用者のブラウザに保存される情報です。
+        利用者がブラウザの設定でCookieを無効にした場合、ログインなど一部の機能が正常に利用できなくなる可能性があります。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第4条（外部サービスの利用）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、Webアプリケーションの運用基盤としてRenderを利用しています。
+        また、データベースの管理にはRender PostgreSQLを利用しています。
+        これらの外部サービスの利用に伴う情報の取扱いについては、各サービス提供事業者の規約およびプライバシーポリシーが適用される場合があります。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第5条（個人情報の第三者提供）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、法令に基づく場合などを除き、本人の同意なく個人データを第三者に提供しない方針とします。
+        なお、本サービスの運営に必要な範囲で、外部サービス提供事業者にデータの取扱いを委託する場合があります。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第6条（安全管理措置）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスでは、個人情報への不正アクセス、漏えい、滅失または毀損などを防止するため、必要かつ適切な安全管理措置を講じる方針とします。
+        本サービスでは、認証機能にDeviseを使用し、パスワードをハッシュ化して管理する仕組みを採用しています。
+        また、Railsのログ設定において、パスワードやトークンなどの機密情報をマスキングする設定を設けています。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第7条（個人情報の開示・訂正・削除等）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        利用者から、自身の個人情報について開示、訂正、削除等の申し出があった場合には、適用される法令に従い、適切に対応します。
+        なお、本サービス上の画面操作によるデータ削除には、関連データの存在等に伴う制限が設けられている場合があります。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第8条（プライバシーポリシーの変更）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスは、法令の改正やサービス内容の変更等に応じて、本プライバシーポリシーを変更する場合があります。
+        変更後の内容は、本サービス上で公表します。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-base font-semibold text-gray-900">第9条（お問い合わせ）</h2>
+      <p class="text-sm leading-relaxed text-gray-700">
+        本サービスにおける個人情報の取扱いに関するお問い合わせは、以下の窓口までお願いいたします。
+        【お問い合わせ先：公開前に設定】
+      </p>
+    </section>
+  </article>
+</div>
