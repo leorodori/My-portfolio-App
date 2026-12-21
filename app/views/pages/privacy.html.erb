@@ -20,10 +20,10 @@
       <p class="text-sm leading-relaxed text-gray-700">
         本サービスでは、サービスの提供に必要な範囲で、以下の情報を取り扱います。
       </p>
-      <div class="space-y-2 text-sm text-gray-700">
+      <div class="space-y-3 text-sm text-gray-700">
         <div>
           <p class="font-medium text-gray-900">1. アカウント情報</p>
-          <ul class="list-disc pl-5 mt-1 space-y-1">
+          <ul class="list-disc list-inside mt-1 space-y-1">
             <li>メールアドレス</li>
             <li>パスワードのハッシュ値</li>
             <li>認証およびアカウント管理に必要な情報</li>
@@ -32,7 +32,7 @@
         </div>
         <div>
           <p class="font-medium text-gray-900">2. 利用者が登録する情報</p>
-          <ul class="list-disc pl-5 mt-1 space-y-1">
+          <ul class="list-disc list-inside mt-1 space-y-1">
             <li>カテゴリ名</li>
             <li>利用可能単位の名称</li>
             <li>目標名、目標値、期限、メモ</li>
@@ -41,7 +41,7 @@
         </div>
         <div>
           <p class="font-medium text-gray-900">3. その他の情報</p>
-          <ul class="list-disc pl-5 mt-1 space-y-1">
+          <ul class="list-disc list-inside mt-1 space-y-1">
             <li>登録データの作成日時および更新日時</li>
             <li>セッション管理に使用するCookie情報</li>
           </ul>
@@ -54,7 +54,7 @@
       <p class="text-sm leading-relaxed text-gray-700">
         本サービスでは、取得した情報を以下の目的で利用します。
       </p>
-      <ol class="list-decimal pl-5 space-y-1 text-sm text-gray-700">
+      <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
         <li>ユーザー登録、ログイン認証およびアカウント管理</li>
         <li>認証およびアカウント管理に伴うログイン状態の維持</li>
         <li>カテゴリ、目標、実績の登録・表示・管理</li>
@@ -94,6 +94,7 @@
       <p class="text-sm leading-relaxed text-gray-700">
         本サービスでは、個人情報への不正アクセス、漏えい、滅失または毀損などを防止するため、必要かつ適切な安全管理措置を講じる方針とします。
         本サービスでは、認証機能にDeviseを使用し、パスワードをハッシュ化して管理する仕組みを採用しています。
+        また、Railsのログ設定において、パスワードやトークンなどの機密情報をマスキングする設定を設けています。
       </p>
     </section>
 
