@@ -1,0 +1,41 @@
+ja:
+  date:
+    formats:
+      default: "%Y/%m/%d"
+      short: "%m/%d"
+      long: "%Y年%m月%d日"
+  time:
+    formats:
+      default: "%Y/%m/%d %H:%M"
+      short: "%m/%d %H:%M"
+  activerecord:
+    models:
+      user: ユーザー
+      category: カテゴリ
+      unit: 単位
+      goal: 目標
+      record: 実績
+    attributes:
+      user:
+        name: ユーザー名
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
+        current_password: 現在のパスワード
+      category:
+        name: カテゴリ名
+      unit:
+        name: 単位名
+      goal:
+        name: 目標名
+        target_value: 目標値
+        deadline: 期限日
+        memo: メモ
+      record:
+        recorded_on: 実施日
+        value: 実績値
+        memo: メモ
+  devise:
+    attributes:
+      user:
+        authentication_keys: メールアドレス

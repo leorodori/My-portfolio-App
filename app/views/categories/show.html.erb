@@ -129,7 +129,7 @@
               </div>
 
               <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-gray-600">
-                <span>期限：<%= goal.deadline.strftime("%Y/%m/%d") %></span>
+                <span>期限：<%= l(goal.deadline, format: :default) %></span>
                 <span class="font-medium text-gray-800"><%= pace_text %></span>
               </div>
             </div>

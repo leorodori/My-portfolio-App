@@ -30,7 +30,7 @@
           <%= @goal.category.name %>
         </span>
         <span class="text-xs text-gray-500">
-          期限日：<%= @goal.deadline.strftime("%Y年%m月%d日") %>
+          期限日：<%= l(@goal.deadline, format: :long) %>
           <% if days.present? %>
             <% if days > 1 %>
               （今日を含め残り<%= days %>日）
@@ -142,7 +142,7 @@
             <li class="flex items-start justify-between gap-4 px-2 py-3 text-sm">
               <div class="space-y-0.5">
                 <p class="font-medium text-gray-900">
-                  <%= record.recorded_on.strftime("%Y年%m月%d日") %>
+                  <%= l(record.recorded_on, format: :long) %>
                 </p>
                 <% if record.memo.present? %>
                   <p class="text-xs text-gray-500 whitespace-pre-line"><%= record.memo %></p>
