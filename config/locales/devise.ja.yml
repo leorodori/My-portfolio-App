@@ -1,0 +1,8 @@
+ja:
+  devise:
+    failure:
+      invalid: "%{authentication_keys}またはパスワードが違います。"
+      not_found_in_database: "%{authentication_keys}またはパスワードが違います。"
+    attributes:
+      user:
+        authentication_keys: "メールアドレス"
