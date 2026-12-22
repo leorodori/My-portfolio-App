@@ -23,15 +23,20 @@ ja:
         password_confirmation: パスワード（確認）
         current_password: 現在のパスワード
       category:
+        user: ユーザー
         name: カテゴリ名
       unit:
+        category: カテゴリ
         name: 単位名
       goal:
+        category: カテゴリ
+        unit: 単位
         name: 目標名
         target_value: 目標値
         deadline: 期限日
         memo: メモ
       record:
+        goal: 目標
         recorded_on: 実施日
         value: 実績値
         memo: メモ
