@@ -24,7 +24,7 @@
           <li class="flex items-start justify-between gap-4 px-2 py-4 text-sm">
             <div class="space-y-1 min-w-0">
               <p class="font-medium text-gray-900">
-                <%= record.recorded_on.strftime("%Y年%m月%d日") %>
+                <%= l(record.recorded_on, format: :long) %>
               </p>
               <% if record.memo.present? %>
                 <p class="text-xs leading-relaxed text-gray-500 whitespace-pre-line break-words">
@@ -47,7 +47,7 @@
                 <%= button_to "削除",
                       goal_record_path(@goal, record),
                       method: :delete,
-                      form: { data: { turbo_confirm: "#{record.recorded_on.strftime("%Y年%m月%d日")}の実績を削除しますか？" } },
+                      form: { data: { turbo_confirm: "#{l(record.recorded_on, format: :long)}の実績を削除しますか？" } }
                       class: "rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100 transition cursor-pointer" %>
               </div>
             </div>
