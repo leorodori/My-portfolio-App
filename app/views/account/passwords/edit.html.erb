@@ -20,10 +20,11 @@
       </div>
 
       <div>
-        <%= f.label :password_confirmation, "確認用パスワード", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <%= f.label :password_confirmation, "新しいパスワード（確認用）", class: "mb-1 block text-sm font-medium text-gray-700" %>
+        <p class="mb-1 text-xs text-gray-500">入力ミスを防ぐため、新しいパスワードをもう一度入力してください。</p>
         <%= f.password_field :password_confirmation,
-              autocomplete: "new-password",
-              class: "w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" %>
+        autocomplete: "new-password",
+        class: "w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500" %>
       </div>
 
       <div class="flex items-center justify-between pt-2">
