@@ -19,6 +19,7 @@ ja:
       user:
         name: ユーザー名
         email: メールアドレス
+        email_confirmation: 新しいメールアドレス（確認用）
         password: パスワード
         password_confirmation: パスワード（確認）
         current_password: 現在のパスワード
