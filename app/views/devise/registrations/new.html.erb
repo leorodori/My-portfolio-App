@@ -5,7 +5,7 @@
     </h2>
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "space-y-5" }) do |f| %>
-      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= render "shared/error_messages", resource: resource %>
 
       <div>
         <%= f.label :email, "メールアドレス", class: "block text-sm font-medium text-gray-700 mb-1" %>
