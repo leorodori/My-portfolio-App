@@ -1,4 +1,7 @@
 ja:
+  errors:
+    messages:
+      confirmation: "と入力が一致しません"
   date:
     formats:
       default: "%Y/%m/%d"
@@ -21,7 +24,7 @@ ja:
         email: メールアドレス
         email_confirmation: 新しいメールアドレス（確認用）
         password: パスワード
-        password_confirmation: パスワード（確認）
+        password_confirmation: 確認用パスワード
         current_password: 現在のパスワード
       category:
         user: ユーザー

@@ -10,9 +10,8 @@ class User < ApplicationRecord
   validates :email_confirmation,
             presence: true,
             if: :email_confirmation_required?
-  validates :email,
-            confirmation: { message: "と確認用メールアドレスが一致しません" },
-            if: :email_confirmation_required?
+  validate :email_confirmation_must_match,
+           if: :email_confirmation_required?
 
   def average_achievement_rate
     user_goals = goals.to_a
@@ -33,5 +32,11 @@ class User < ApplicationRecord
 
   def email_confirmation_required?
     (persisted? && will_save_change_to_email?) || email_confirmation.present?
+  end
+
+  def email_confirmation_must_match
+    return if email_confirmation.blank? || email == email_confirmation
+
+    errors.add(:base, "新しいメールアドレスと確認用メールアドレスが一致しません")
   end
 end
