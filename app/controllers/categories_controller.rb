@@ -3,7 +3,7 @@ class CategoriesController < ApplicationController
   before_action :set_category, only: %i[show edit update destroy]
 
   def index
-    @categories = current_user.categories.includes(:units).order(created_at: :desc)
+    @categories = current_user.categories.includes(:units, :goals).order(created_at: :desc)
   end
 
   def show
@@ -34,7 +34,7 @@ class CategoriesController < ApplicationController
 
   def update
     if @category.update(category_params)
-      redirect_to categories_path, notice: "カテゴリを更新しました。"
+      redirect_to category_path(@category), notice: "カテゴリを更新しました。"
     else
       @category.units.build if @category.units.empty?
       render :edit, status: :unprocessable_entity
