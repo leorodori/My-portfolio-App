@@ -60,10 +60,10 @@
       </template>
 
       <div class="pt-4 flex items-center justify-end gap-3">
-        <%= link_to "キャンセル", categories_path,
+        <%= link_to "キャンセル", category_path(@category),
             class: "rounded-md border border-gray-300 bg-white hover:bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition" %>
-        <%= f.submit "更新",
-            class: "rounded-md bg-blue-500 hover:bg-blue-600 px-5 py-2.5 text-white font-medium transition cursor-pointer" %>
+        <%= f.submit "更新する",
+            class: "rounded-md bg-gray-900 hover:bg-gray-800 px-5 py-2.5 text-white font-medium transition cursor-pointer" %>
       </div>
     <% end %>
 
@@ -75,7 +75,7 @@
           <% persisted_units.each do |unit| %>
             <li class="flex items-center justify-between rounded-md border border-gray-200 bg-gray-50 px-3 py-2 text-sm">
               <span class="text-gray-800"><%= unit.name %></span>
-              <%= button_to "削除",
+              <%= button_to "削除する",
                             unit_path(unit),
                             method: :delete,
                             form: { data: { turbo_confirm: "単位「#{unit.name}」を削除しますか？" } },
@@ -85,10 +85,6 @@
         </ul>
       </div>
     <% end %>
-
-    <div class="mt-6 pt-6 border-t border-gray-100 text-center text-sm text-gray-600">
-      <%= link_to "カテゴリ一覧へ戻る", categories_path, class: "text-gray-500 hover:underline" %>
-    </div>
   </div>
 </div>
 

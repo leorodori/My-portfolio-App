@@ -2,17 +2,25 @@
 
 <div class="max-w-2xl mx-auto px-4 py-8">
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-    <%= link_to "カテゴリ一覧へ",
+    <%= link_to "カテゴリ一覧へ戻る",
                 categories_path,
                 class: "text-sm font-medium text-gray-600 hover:text-gray-900" %>
 
-    <div class="flex flex-wrap items-center gap-2 shrink-0">
-      <%= link_to "編集",
-                  edit_category_path(@category),
-                  class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50" %>
+    <div class="flex flex-wrap items-center gap-4 shrink-0">
+      <div class="flex items-center gap-2">
+        <%= link_to "編集する",
+                    edit_category_path(@category),
+                    class: "rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50" %>
+        <%= button_to "削除する",
+                      category_path(@category),
+                      method: :delete,
+                      form: { data: { turbo_confirm: "「#{@category.name}」を削除しますか？" } },
+                      class: "rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer" %>
+      </div>
+
       <%= link_to "新しい目標を作成",
                   new_goal_path(category_id: @category.id),
-                  class: "rounded-md bg-blue-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-blue-700" %>
+                  class: "rounded-md bg-gray-900 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-gray-800" %>
     </div>
   </div>
 
@@ -140,7 +148,7 @@
           <p class="text-sm text-gray-600">まだ目標が登録されていません。</p>
           <%= link_to "新しい目標を作成",
                       new_goal_path(category_id: @category.id),
-                      class: "inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white hover:bg-blue-700" %>
+                      class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-xs font-medium text-white hover:bg-gray-800" %>
         </div>
       <% end %>
     </div>
