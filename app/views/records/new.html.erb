@@ -1,19 +1,18 @@
 <div class="max-w-2xl mx-auto px-4 py-8">
-  <div class="mb-6 flex items-center justify-between gap-4">
+  <div class="mb-6">
     <h1 class="text-2xl font-bold text-gray-900">実績を記録する</h1>
-    <%= link_to "目標一覧へ戻る",
-          goals_path,
-          class: "text-sm font-medium text-gray-600 hover:text-gray-900 transition" %>
   </div>
 
   <% if @goals.empty? %>
-    <div class="rounded-lg border border-amber-200 bg-amber-50 p-6 space-y-3">
-      <p class="text-sm font-medium text-amber-900">
+    <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center">
+      <p class="text-base font-medium text-gray-900">
         実績を記録するには、まず目標を作成する必要があります。
       </p>
-      <%= link_to "目標を作成する",
-            new_goal_path,
-            class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+      <div class="mt-5">
+        <%= link_to "目標を作成する",
+              new_goal_path,
+              class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+      </div>
     </div>
   <% else %>
     <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
