@@ -69,4 +69,28 @@ RSpec.describe User, type: :model do
       end
     end
   end
+  
+  describe "達成率集計メソッド" do
+    it "目標が存在しない場合は nil を返す" do
+      user = create(:user)
+
+      expect(user.average_achievement_rate).to be_nil
+      expect(user.total_achievement_rate).to be_nil
+    end
+
+    it "average_achievement_rate は丸め済み達成率の平均、total_achievement_rate は未制限の合計を返す" do
+      user = create(:user)
+      category = create(:category, user: user)
+      unit = create(:unit, category: category)
+
+      goal_over = create(:goal, category: category, unit: unit, target_value: 100)
+      goal_part = create(:goal, category: category, unit: unit, target_value: 300)
+
+      create(:record, goal: goal_over, value: 150) # raw: 150, rounded: 150.0
+      create(:record, goal: goal_part, value: 100) # raw: 33.333..., rounded: 33.3
+
+      expect(user.average_achievement_rate).to eq(BigDecimal("91.7"))
+      expect(user.total_achievement_rate).to eq(BigDecimal("183.3"))
+    end
+  end
 end
