@@ -1,5 +1,5 @@
 class Goal < ApplicationRecord
-  belongs_to :category
+  belongs_to :category, counter_cache: true
   belongs_to :unit
 
   scope :for_user, ->(user) { joins(:category).where(categories: { user_id: user.id }) }
