@@ -47,7 +47,7 @@
                 <%= button_to "削除",
                       goal_record_path(@goal, record),
                       method: :delete,
-                      form: { data: { turbo_confirm: "#{l(record.recorded_on, format: :long)}の実績を削除しますか？" } }
+                      form: { data: { turbo_confirm: "#{l(record.recorded_on, format: :long)}の実績を削除しますか？" } },
                       class: "rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-medium text-red-700 hover:bg-red-100 transition cursor-pointer" %>
               </div>
             </div>
