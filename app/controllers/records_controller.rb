@@ -47,8 +47,7 @@ class RecordsController < ApplicationController
   private
 
   def set_goal
-    @goal = Goal.joins(:category)
-                .where(categories: { user_id: current_user.id })
+    @goal = Goal.for_user(current_user)
                 .includes(:category, :unit)
                 .find(params[:goal_id])
   end
@@ -58,8 +57,7 @@ class RecordsController < ApplicationController
   end
 
   def set_goals
-    @goals = Goal.joins(:category)
-                 .where(categories: { user_id: current_user.id })
+    @goals = Goal.for_user(current_user)
                  .includes(:category, :unit)
                  .order(created_at: :desc)
   end

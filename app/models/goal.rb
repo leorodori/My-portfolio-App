@@ -2,6 +2,8 @@ class Goal < ApplicationRecord
   belongs_to :category
   belongs_to :unit
 
+  scope :for_user, ->(user) { joins(:category).where(categories: { user_id: user.id }) }
+
   if Object.const_defined?(:Record) || File.exist?(Rails.root.join("app/models/record.rb"))
     has_many :records, dependent: :destroy
   end

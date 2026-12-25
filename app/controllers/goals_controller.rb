@@ -4,8 +4,7 @@ class GoalsController < ApplicationController
   before_action :set_goal, only: %i[show edit update destroy]
 
   def index
-    @goals = Goal.joins(:category)
-                 .where(categories: { user_id: current_user.id })
+    @goals = Goal.for_user(current_user)
                  .includes(:category, :unit, :records)
                  .order(created_at: :desc)
   end
@@ -38,7 +37,9 @@ class GoalsController < ApplicationController
   end
 
   def update
-    @goal.category = current_user.categories.find_by(id: goal_params[:category_id])
+    if goal_params.key?(:category_id)
+      @goal.category = current_user.categories.find_by(id: goal_params[:category_id])
+    end
 
     if @goal.update(goal_params)
       redirect_to goal_path(@goal), notice: "目標を更新しました。"
@@ -55,8 +56,7 @@ class GoalsController < ApplicationController
   private
 
   def set_goal
-    @goal = Goal.joins(:category)
-                .where(categories: { user_id: current_user.id })
+    @goal = Goal.for_user(current_user)
                 .includes(:category, :unit)
                 .find(params[:id])
   end
