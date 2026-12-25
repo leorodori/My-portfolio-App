@@ -121,6 +121,44 @@ RSpec.describe "Goals", type: :request do
       expect(goal.reload.name).to eq("新目標")
     end
 
+    it "category_id を省略しても更新でき、既存カテゴリが維持される" do
+      sign_in user
+      goal = create(:goal, category: category, unit: unit, name: "旧目標名", target_value: 100)
+
+      patch goal_path(goal), params: {
+        goal: {
+          name: "新目標名",
+          target_value: 120
+        }
+      }
+
+      expect(response).to redirect_to(goal_path(goal))
+      goal.reload
+      expect(goal.name).to eq("新目標名")
+      expect(goal.target_value).to eq(BigDecimal("120"))
+      expect(goal.category_id).to eq(category.id)
+    end
+
+    it "他ユーザーの category_id を指定すると 422 になり、既存カテゴリは変更されない" do
+      sign_in user
+      goal = create(:goal, category: category, unit: unit, name: "維持したい目標", target_value: 100)
+
+      patch goal_path(goal), params: {
+        goal: {
+          category_id: other_category.id,
+          unit_id: unit.id,
+          name: "更新されない目標",
+          target_value: 100,
+          deadline: goal.deadline
+        }
+      }
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      goal.reload
+      expect(goal.category_id).to eq(category.id)
+      expect(goal.name).to eq("維持したい目標")
+    end
+
     it "実績が存在する目標は unit_id を変更できず 422 になる" do
       sign_in user
       goal = create(:goal, category: category, unit: unit, target_value: 100)
