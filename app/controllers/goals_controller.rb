@@ -62,7 +62,7 @@ class GoalsController < ApplicationController
   end
 
   def set_categories
-    @categories = current_user.categories.includes(:units).order(:name)
+    @categories = current_user.categories.order(:name)
   end
 
   def goal_params
