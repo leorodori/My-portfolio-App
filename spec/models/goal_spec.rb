@@ -52,6 +52,45 @@ RSpec.describe Goal, type: :model do
     end
   end
 
+  describe "Counter Cache" do
+    it "目標を作成すると goals_count が1増える" do
+      category = create(:category)
+      unit = create(:unit, category: category)
+
+      expect {
+        create(:goal, category: category, unit: unit)
+      }.to change { category.reload.goals_count }.by(1)
+    end
+
+    it "目標を削除すると goals_count が1減る" do
+      goal = create(:goal)
+      category = goal.category
+
+      expect {
+        goal.destroy!
+      }.to change { category.reload.goals_count }.by(-1)
+    end
+
+    it "カテゴリを変更すると変更前後の goals_count が更新される" do
+      goal = create(:goal)
+      old_category = goal.category
+
+      new_category = create(:category, user: old_category.user)
+      new_unit = create(:unit, category: new_category)
+
+      expect {
+        goal.update!(category: new_category, unit: new_unit)
+      }.to change { old_category.reload.goals_count }.by(-1)
+       .and change { new_category.reload.goals_count }.by(1)
+    end
+
+    it "目標が存在しないカテゴリの goals_count は0である" do
+      category = create(:category)
+
+      expect(category.goals_count).to eq(0)
+    end
+  end
+
   describe "集計・計算メソッド" do
     it "total_value は実績の合計を Decimal で返す" do
       goal = create(:goal, target_value: 100)
