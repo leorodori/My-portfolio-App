@@ -73,4 +73,17 @@ Rails.application.configure do
 
   # Raise error when a before_action's only/except options reference missing actions
   config.action_controller.raise_on_missing_callback_actions = true
+
+  config.after_initialize do
+    next unless defined?(Bullet)
+
+    Bullet.enable                      = true
+    Bullet.alert                       = false
+    Bullet.bullet_logger               = true
+    Bullet.console                     = true
+    Bullet.rails_logger                = true
+    Bullet.add_footer                  = true
+    Bullet.n_plus_one_query_enable     = true
+    Bullet.unused_eager_loading_enable = true
+  end
 end
