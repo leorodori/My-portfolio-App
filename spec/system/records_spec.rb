@@ -35,4 +35,34 @@ RSpec.describe "実績登録フロー", type: :system do
     expect(record.value).to eq(10)
     expect(record.goal).to eq(goal)
   end
+
+  it "実績値が0の場合は保存されず、入力エラーが表示される" do
+    visit new_record_path
+
+    select "ランニング目標（#{category.name} / #{unit.name}）", from: "対象目標"
+    fill_in "実施日", with: "2026-12-20"
+    fill_in "実績値", with: "0"
+
+    expect {
+      click_button "記録する"
+    }.not_to change(Record, :count)
+
+    expect(page).to have_content("件の入力エラーがあります")
+    expect(page).to have_field("実績値", with: "0")
+  end
+
+  it "実施日が未入力の場合は保存されず、入力エラーが表示される" do
+    visit new_record_path
+
+    select "ランニング目標（#{category.name} / #{unit.name}）", from: "対象目標"
+    fill_in "実施日", with: ""
+    fill_in "実績値", with: "10"
+
+    expect {
+      click_button "記録する"
+    }.not_to change(Record, :count)
+
+    expect(page).to have_content("件の入力エラーがあります")
+    expect(page).to have_field("実績値", with: "10")
+  end
 end
