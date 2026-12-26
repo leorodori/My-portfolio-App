@@ -36,4 +36,19 @@ RSpec.describe "カテゴリ作成フロー", type: :system, js: true do
 
     expect(category.units.pluck(:name)).to match_array(["km", "時間"])
   end
+
+  it "カテゴリ名が空の場合は更新されず、入力エラーが表示される", js: false do
+    category = create(:category, user: user, name: "運動")
+
+    driven_by :rack_test
+
+    visit edit_category_path(category)
+
+    fill_in "カテゴリ名", with: ""
+    click_button "更新する"
+
+    expect(page).to have_content("入力内容を確認してください")
+    expect(page).to have_field("カテゴリ名", with: "")
+    expect(category.reload.name).to eq("運動")
+  end
 end
