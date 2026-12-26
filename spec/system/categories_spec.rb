@@ -34,7 +34,7 @@ RSpec.describe "カテゴリ作成フロー", type: :system, js: true do
 
     category = user.categories.find_by!(name: "運動")
 
-    expect(category.units.pluck(:name)).to match_array(["km", "時間"])
+    expect(category.units.pluck(:name)).to match_array(%w[km 時間])
   end
 
   it "カテゴリ名が空の場合は更新されず、入力エラーが表示される", js: false do

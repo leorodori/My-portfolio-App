@@ -43,9 +43,9 @@ RSpec.describe "実績登録フロー", type: :system do
     fill_in "実施日", with: "2026-12-20"
     fill_in "実績値", with: "0"
 
-    expect {
+    expect do
       click_button "記録する"
-    }.not_to change(Record, :count)
+    end.not_to change(Record, :count)
 
     expect(page).to have_content("件の入力エラーがあります")
     expect(page).to have_field("実績値", with: "0")
@@ -58,9 +58,9 @@ RSpec.describe "実績登録フロー", type: :system do
     fill_in "実施日", with: ""
     fill_in "実績値", with: "10"
 
-    expect {
+    expect do
       click_button "記録する"
-    }.not_to change(Record, :count)
+    end.not_to change(Record, :count)
 
     expect(page).to have_content("件の入力エラーがあります")
     expect(page).to have_field("実績値", with: "10")

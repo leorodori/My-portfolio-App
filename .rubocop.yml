@@ -1,0 +1,36 @@
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "db/schema.rb"
+    - "bin/**/*"
+    - "node_modules/**/*"
+    - "vendor/**/*"
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+Style/Documentation:
+  Enabled: false
+
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "config/environments/*"
+    - "config/routes.rb"
+
+Metrics/AbcSize:
+  Max: 17
+  Exclude:
+    - "app/controllers/dashboards_controller.rb"
+    - "app/controllers/users/registrations_controller.rb"
+    - "app/models/category.rb"
+
+Metrics/MethodLength:
+  Exclude:
+    - "app/controllers/users/registrations_controller.rb"
+    - "app/models/category.rb"

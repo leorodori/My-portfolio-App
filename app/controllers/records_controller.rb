@@ -11,10 +11,10 @@ class RecordsController < ApplicationController
   def new
     @record = Record.new(recorded_on: Date.current)
 
-    if params[:goal_id].present?
-      selected_goal = @goals.find_by(id: params[:goal_id])
-      @record.goal = selected_goal if selected_goal
-    end
+    return unless params[:goal_id].present?
+
+    selected_goal = @goals.find_by(id: params[:goal_id])
+    @record.goal = selected_goal if selected_goal
   end
 
   def create
@@ -28,8 +28,7 @@ class RecordsController < ApplicationController
     end
   end
 
-  def edit
-  end
+  def edit; end
 
   def update
     if @record.update(record_update_params)

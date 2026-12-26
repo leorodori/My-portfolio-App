@@ -16,10 +16,10 @@ class GoalsController < ApplicationController
 
   def new
     @goal = Goal.new
-    if params[:category_id].present?
-      selected_category = current_user.categories.find_by(id: params[:category_id])
-      @goal.category = selected_category if selected_category
-    end
+    return unless params[:category_id].present?
+
+    selected_category = current_user.categories.find_by(id: params[:category_id])
+    @goal.category = selected_category if selected_category
   end
 
   def create
@@ -33,13 +33,10 @@ class GoalsController < ApplicationController
     end
   end
 
-  def edit
-  end
+  def edit; end
 
   def update
-    if goal_params.key?(:category_id)
-      @goal.category = current_user.categories.find_by(id: goal_params[:category_id])
-    end
+    @goal.category = current_user.categories.find_by(id: goal_params[:category_id]) if goal_params.key?(:category_id)
 
     if @goal.update(goal_params)
       redirect_to goal_path(@goal), notice: "目標を更新しました。"

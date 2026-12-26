@@ -62,9 +62,9 @@ class Goal < ApplicationRecord
   def unit_belongs_to_category
     return if category.blank? || unit.blank?
 
-    unless unit.category_id == category_id
-      errors.add(:unit_id, "は選択したカテゴリに紐づく単位を選択してください")
-    end
+    return if unit.category_id == category_id
+
+    errors.add(:unit_id, "は選択したカテゴリに紐づく単位を選択してください")
   end
 
   def unit_unchangeable_when_records_exist
