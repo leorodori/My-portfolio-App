@@ -12,6 +12,37 @@ RSpec.describe "Password management", type: :request do
     )
   end
 
+  describe "POST /users/password" do
+    before do
+      ActionMailer::Base.deliveries.clear
+    end
+
+    it "登録済みメールアドレスに再設定メールを送信する" do
+      expect {
+        post user_password_path, params: {
+          user: { email: user.email }
+        }
+      }.to change { ActionMailer::Base.deliveries.count }.by(1)
+
+      mail = ActionMailer::Base.deliveries.last
+
+      expect(mail.to).to eq([user.email])
+      expect(mail.body.encoded).to include("reset_password_token=")
+      expect(user.reload.reset_password_sent_at).to be_present
+      expect(user.reset_password_token).to be_present
+    end
+
+    it "未登録メールアドレスでは再設定メールを送信しない" do
+      expect {
+        post user_password_path, params: {
+          user: { email: "unknown@example.com" }
+        }
+      }.not_to change { ActionMailer::Base.deliveries.count }
+
+      expect(response).to have_http_status(:unprocessable_content)
+    end
+  end
+
   describe "PATCH /account/password" do
     it "未ログイン時はログイン画面へリダイレクトする" do
       patch account_password_path, params: {
