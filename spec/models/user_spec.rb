@@ -69,7 +69,7 @@ RSpec.describe User, type: :model do
       end
     end
   end
-  
+
   describe "達成率集計メソッド" do
     it "目標が存在しない場合は nil を返す" do
       user = create(:user)

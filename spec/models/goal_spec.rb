@@ -57,18 +57,18 @@ RSpec.describe Goal, type: :model do
       category = create(:category)
       unit = create(:unit, category: category)
 
-      expect {
+      expect do
         create(:goal, category: category, unit: unit)
-      }.to change { category.reload.goals_count }.by(1)
+      end.to change { category.reload.goals_count }.by(1)
     end
 
     it "目標を削除すると goals_count が1減る" do
       goal = create(:goal)
       category = goal.category
 
-      expect {
+      expect do
         goal.destroy!
-      }.to change { category.reload.goals_count }.by(-1)
+      end.to change { category.reload.goals_count }.by(-1)
     end
 
     it "カテゴリを変更すると変更前後の goals_count が更新される" do
@@ -78,10 +78,10 @@ RSpec.describe Goal, type: :model do
       new_category = create(:category, user: old_category.user)
       new_unit = create(:unit, category: new_category)
 
-      expect {
+      expect do
         goal.update!(category: new_category, unit: new_unit)
-      }.to change { old_category.reload.goals_count }.by(-1)
-       .and change { new_category.reload.goals_count }.by(1)
+      end.to change { old_category.reload.goals_count }.by(-1)
+                                                       .and change { new_category.reload.goals_count }.by(1)
     end
 
     it "目標が存在しないカテゴリの goals_count は0である" do

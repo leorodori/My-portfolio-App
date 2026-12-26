@@ -18,11 +18,11 @@ RSpec.describe "Password management", type: :request do
     end
 
     it "登録済みメールアドレスに再設定メールを送信する" do
-      expect {
+      expect do
         post user_password_path, params: {
           user: { email: user.email }
         }
-      }.to change { ActionMailer::Base.deliveries.count }.by(1)
+      end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
       mail = ActionMailer::Base.deliveries.last
 
@@ -33,11 +33,11 @@ RSpec.describe "Password management", type: :request do
     end
 
     it "未登録メールアドレスでは再設定メールを送信しない" do
-      expect {
+      expect do
         post user_password_path, params: {
           user: { email: "unknown@example.com" }
         }
-      }.not_to change { ActionMailer::Base.deliveries.count }
+      end.not_to(change { ActionMailer::Base.deliveries.count })
 
       expect(response).to have_http_status(:unprocessable_content)
     end
