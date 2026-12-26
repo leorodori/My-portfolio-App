@@ -1,0 +1,38 @@
+require "rails_helper"
+
+RSpec.describe "実績登録フロー", type: :system do
+  let(:user) { create(:user) }
+  let(:category) { create(:category, user: user) }
+  let(:unit) { create(:unit, category: category) }
+  let!(:goal) do
+    create(:goal, category: category, unit: unit, name: "ランニング目標")
+  end
+
+  before do
+    driven_by :rack_test
+    sign_in user
+  end
+
+  it "実績を登録すると目標詳細画面へ遷移し、DBに保存される" do
+    visit new_record_path
+
+    expect(page).to have_content("実績を記録する")
+
+    select "ランニング目標（#{category.name} / #{unit.name}）", from: "対象目標"
+
+    fill_in "実施日", with: "2026-12-20"
+    fill_in "実績値", with: "10"
+    fill_in "メモ（任意）", with: "朝のランニング"
+
+    click_button "記録する"
+
+    expect(page).to have_current_path(goal_path(goal))
+    expect(page).to have_content("実績を記録しました。")
+
+    record = goal.records.find_by!(memo: "朝のランニング")
+
+    expect(record.recorded_on).to eq(Date.new(2026, 12, 20))
+    expect(record.value).to eq(10)
+    expect(record.goal).to eq(goal)
+  end
+end
