@@ -48,4 +48,19 @@ RSpec.describe "目標作成フロー", type: :system, js: true do
     expect(goal.target_value).to eq(60)
     expect(goal.deadline.to_s).to eq(deadline)
   end
+
+  it "category_id を指定するとカテゴリが事前選択され、対応する単位が表示される" do
+    visit new_goal_path(category_id: category.id)
+
+    expect(page).to have_select(
+      "カテゴリ",
+      selected: category.name
+    )
+
+    expect(page).to have_select(
+      "単位",
+      options: ["単位を選択してください", unit.name],
+      disabled: false
+    )
+  end
 end
