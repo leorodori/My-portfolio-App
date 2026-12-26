@@ -32,6 +32,10 @@ services:
     tty: true
     stdin_open: true
 
+  selenium:
+    image: selenium/standalone-chrome:4.55.0-20261212
+    shm_size: "2gb"
+
 volumes:
   db_data:
   bundle_data:
