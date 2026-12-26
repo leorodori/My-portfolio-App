@@ -25,6 +25,9 @@ jobs:
       - name: Prepare test database
         run: docker compose run --rm -T -e RAILS_ENV=test app bundle exec rails db:prepare
 
+      - name: Build Tailwind CSS
+        run: docker compose run --rm -T -e RAILS_ENV=test app bundle exec rails tailwindcss:build
+
       - name: Run RuboCop
         run: docker compose run --rm -T app bundle exec rubocop
 
