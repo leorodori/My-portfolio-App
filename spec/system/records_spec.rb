@@ -65,4 +65,17 @@ RSpec.describe "実績登録フロー", type: :system do
     expect(page).to have_content("件の入力エラーがあります")
     expect(page).to have_field("実績値", with: "10")
   end
+
+  it "実績値が0の場合は更新されず、入力エラーが表示される" do
+    record = create(:record, goal: goal, recorded_on: Date.new(2026, 12, 20), value: 10, memo: "朝のランニング")
+
+    visit edit_goal_record_path(goal, record)
+
+    fill_in "実績値（#{unit.name}）", with: "0"
+    click_button "更新する"
+
+    expect(page).to have_content("件の入力エラーがあります")
+    expect(page).to have_field("実績値（#{unit.name}）", with: "0")
+    expect(record.reload.value).to eq(10)
+  end
 end
