@@ -6,6 +6,53 @@
     <p class="text-sm text-gray-600">ログインに成功しました（<%= current_user.email %>）</p>
   </div>
 
+  <% unless @has_records %>
+    <section class="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-8 text-center">
+      <% if !@has_selectable_category %>
+        <p class="text-xs font-semibold text-gray-500">STEP 1 / 3</p>
+        <h2 class="mt-2 text-base font-semibold text-gray-900">
+          まずは「カテゴリ」と「単位」を登録しましょう
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          記録したい活動のカテゴリと、利用可能な単位を登録してください。
+        </p>
+        <div class="mt-5">
+          <% if @categories.empty? %>
+            <%= link_to "カテゴリを作成する", new_category_path,
+                  class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+          <% else %>
+            <%= link_to "カテゴリ・単位を管理する", categories_path,
+                  class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+          <% end %>
+        </div>
+      <% elsif !@has_goals %>
+        <p class="text-xs font-semibold text-gray-500">STEP 2 / 3</p>
+        <h2 class="mt-2 text-base font-semibold text-gray-900">
+          次は目標を登録しましょう
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          カテゴリと単位を選択して、達成したい目標を設定してください。
+        </p>
+        <div class="mt-5">
+          <%= link_to "目標を作成する", new_goal_path,
+                class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+        </div>
+      <% else %>
+        <p class="text-xs font-semibold text-gray-500">STEP 3 / 3</p>
+        <h2 class="mt-2 text-base font-semibold text-gray-900">
+          目標に向けた実績を記録しましょう
+        </h2>
+        <p class="mt-2 text-sm text-gray-600">
+          日々の取り組みを記録すると、達成状況を確認できます。
+        </p>
+        <div class="mt-5">
+         <%= link_to "実績を記録する", new_record_path,
+               class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+
   <section class="rounded-lg border border-gray-200 bg-white p-6 shadow-xs">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="rounded-md border border-gray-100 bg-gray-50 p-4 space-y-1 min-w-0">
