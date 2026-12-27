@@ -7,9 +7,11 @@
       </p>
     </div>
 
-    <%= link_to "新しい目標を作成",
-          new_goal_path,
-          class: "rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition shrink-0" %>
+    <% if @goals.any? && @has_selectable_category %>
+      <%= link_to "新しい目標を作成",
+            new_goal_path,
+            class: "rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition shrink-0" %>
+    <% end %>
   </div>
 
   <% if @goals.any? %>
@@ -67,15 +69,37 @@
     </div>
   <% else %>
     <div class="rounded-lg border border-dashed border-gray-300 bg-white p-10 text-center">
-      <p class="text-base font-medium text-gray-900">まだ目標が登録されていません</p>
-      <p class="mt-1 text-sm text-gray-600">
-        最初の目標を作成して、日々の取り組みを記録しましょう。
-      </p>
-      <div class="mt-5">
-        <%= link_to "新しい目標を作成",
-              new_goal_path,
-              class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
-      </div>
+      <% if @has_selectable_category %>
+        <p class="text-base font-medium text-gray-900">
+          まだ目標が登録されていません
+        </p>
+        <p class="mt-1 text-sm text-gray-600">
+          最初の目標を作成して、日々の取り組みを記録しましょう。
+        </p>
+        <div class="mt-5">
+          <%= link_to "新しい目標を作成",
+                new_goal_path,
+                class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+        </div>
+      <% else %>
+        <p class="text-base font-medium text-gray-900">
+          まずは「カテゴリ」と「単位」を登録しましょう
+        </p>
+        <p class="mt-1 text-sm text-gray-600">
+          目標を作成するには、先にカテゴリ（例：学習・筋トレ）と利用可能な単位（例：時間・回・km）の登録が必要です。
+        </p>
+        <div class="mt-5">
+          <% if @categories.blank? %>
+            <%= link_to "カテゴリを作成する",
+                  new_category_path,
+                  class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+          <% else %>
+            <%= link_to "カテゴリ・単位を管理する",
+                  categories_path,
+                  class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 transition" %>
+          <% end %>
+        </div>
+      <% end %>
     </div>
   <% end %>
 </div>
