@@ -6,5 +6,25 @@
     </p>
   </div>
 
-  <%= render "form", cancel_path: dashboard_path, submit_label: "目標を作成する" %>
+  <% if @has_selectable_category %>
+    <%= render "form", cancel_path: dashboard_path, submit_label: "目標を作成する" %>
+  <% else %>
+    <div class="rounded-lg border border-dashed border-gray-300 bg-white px-6 py-12 text-center">
+      <h2 class="text-base font-semibold text-gray-900">
+        まずは「カテゴリ」と「単位」を登録しましょう
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        目標を作成するには、先にカテゴリ（例：学習・筋トレ）と利用可能な単位（例：時間・回・km）の登録が必要です。
+      </p>
+      <div class="mt-6 flex justify-center">
+        <% if @categories.empty? %>
+          <%= link_to "カテゴリを作成する", new_category_path,
+                class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+        <% else %>
+          <%= link_to "カテゴリ・単位を管理する", categories_path,
+                class: "inline-flex items-center rounded-md bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800" %>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
 </div>

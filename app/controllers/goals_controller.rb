@@ -1,6 +1,6 @@
 class GoalsController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_categories, only: %i[new create edit update]
+  before_action :set_categories, only: %i[index new create edit update]
   before_action :set_goal, only: %i[show edit update destroy]
 
   def index
@@ -59,7 +59,8 @@ class GoalsController < ApplicationController
   end
 
   def set_categories
-    @categories = current_user.categories.order(:name)
+    @categories = current_user.categories.includes(:units).order(:name)
+    @has_selectable_category = @categories.any? { |category| category.units.any? }
   end
 
   def goal_params
